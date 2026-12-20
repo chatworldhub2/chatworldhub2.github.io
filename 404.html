@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ChatWorld</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>html{background:#070b1f}</style>
+<script>
+  // GitHub Pages shows this file for any address that is not a real file (like /shop or /username).
+  // Send the person to the main page and keep the address, so ChatWorld can open the right page.
+  var l = location;
+  l.replace(l.origin + '/?/' + l.pathname.slice(1).replace(/&/g, '~and~') + (l.search ? '&' + l.search.slice(1).replace(/&/g, '~and~') : '') + l.hash);
+</script>
+</head>
+<body></body>
+</html>

@@ -1,6 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+// Pretty web addresses: 404.html sends /shop here as /?/shop. Put the nice address back before anything else runs.
+(function () {
+  try {
+    var q = location.search;
+    if (q.charAt(1) === '/') {
+      var path = q.slice(1).split('&').map(function (x) { return x.replace(/~and~/g, '&'); }).join('&');
+      history.replaceState(null, '', path.split('#')[0].replace(/\?$/, '') + location.hash);
+    }
+  } catch (e) { /* addresses are only a nicety */ }
+})();
+</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#0b0f24" />
@@ -767,6 +779,30 @@ html.has-notice .settings-card { height: calc(100dvh - var(--nb, 0px)); max-heig
 .grind-equip { height: 26px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg-3); color: var(--text); font-size: 12px; font-weight: 700; }
 .grind-equip:hover { background: var(--bg-4); }
 
+/* ---------- GIF picker ---------- */
+.more-item .mi.gf { background: linear-gradient(135deg, #a855f7, #06b6d4); font-weight: 800; font-size: 12px; }
+.gif-panel { margin: 0 0 8px; border-radius: 16px; background: var(--bg-2); border: 1px solid var(--line); padding: 10px; box-shadow: 0 12px 40px rgba(0,0,0,.45); animation: pop .15s ease-out; }
+.gif-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.gif-head strong { flex: 1; min-width: 0; font-size: 14px; }
+.gif-sources { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.gif-src { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; padding: 12px; min-height: 76px; border: 1px solid var(--line); border-radius: 12px; color: #fff; text-align: left; }
+.gif-src b { font-size: 16px; } .gif-src span { font-size: 12px; opacity: .85; }
+.gif-src.giphy { background: linear-gradient(135deg, #7c3aed, #06b6d4); }
+.gif-src.tenor { background: linear-gradient(135deg, #2563eb, #1e3a8a); }
+.gif-src.gifer { background: linear-gradient(135deg, #f97316, #db2777); }
+.gif-src:hover { filter: brightness(1.12); }
+.gif-search, .gif-paste-row input { width: 100%; height: 38px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg-3); color: var(--text); font-size: 15px; }
+.gif-grid { margin-top: 8px; height: 220px; overflow-y: auto; columns: 3; column-gap: 6px; -webkit-overflow-scrolling: touch; }
+.gif-grid button { display: block; width: 100%; margin: 0 0 6px; padding: 0; border: 0; border-radius: 8px; overflow: hidden; break-inside: avoid; background: var(--bg-4); }
+.gif-grid img { display: block; width: 100%; height: auto; }
+.gif-msg { margin-top: 8px; color: var(--muted); font-size: 13px; }
+.gif-msg input { width: 100%; height: 36px; margin-top: 6px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg-3); color: var(--text); }
+.gif-paste p { margin: 0 0 8px; font-size: 13px; color: var(--muted); }
+.gif-open { display: inline-block; margin-bottom: 8px; padding: 8px 14px; border-radius: 10px; background: var(--accent-grad); color: #fff; font-weight: 700; text-decoration: none; }
+.gif-paste-row { display: flex; gap: 8px; }
+.gif-url-prev { display: block; max-height: 140px; max-width: 100%; margin-top: 8px; border-radius: 10px; }
+.msg-gif { display: block; max-width: min(260px, 100%); max-height: 260px; margin-top: 4px; border-radius: 14px; }
+@media (max-width: 560px) { .gif-grid { columns: 2; height: 190px; } .gif-sources { grid-template-columns: 1fr; } .gif-src { min-height: 54px; } }
 /* ---------- 3-dot menu + Voice Memos ---------- */
 .more-btn[aria-expanded="true"] { background: var(--bg-4); color: var(--text); }
 .more-menu {
@@ -2508,9 +2544,32 @@ html[data-theme="rain"] .chat-header { border-bottom: 1px solid rgb(150 200 245 
           <span class="rb-text"><strong id="reply-name"></strong><span id="reply-text"></span></span>
           <button id="reply-cancel" class="icon-btn" type="button" aria-label="Cancel reply" title="Cancel reply">✕</button>
         </div>
+        <div id="gif-panel" class="gif-panel" role="dialog" aria-label="Choose a GIF" hidden>
+          <div class="gif-head">
+            <button id="gif-back" class="icon-btn" type="button" aria-label="Back to sources" title="Back" hidden>‹</button>
+            <strong id="gif-title">Choose where the GIFs come from</strong>
+            <button id="gif-close" class="icon-btn" type="button" aria-label="Close GIFs" title="Close">✕</button>
+          </div>
+          <div id="gif-sources" class="gif-sources">
+            <button type="button" class="gif-src giphy" data-src="giphy"><b>GIPHY</b><span>Search and trending</span></button>
+            <button type="button" class="gif-src tenor" data-src="tenor"><b>Tenor</b><span>Open site, paste a link</span></button>
+            <button type="button" class="gif-src gifer" data-src="gifer"><b>Gifer</b><span>Open site, paste a link</span></button>
+          </div>
+          <div id="gif-browse" hidden>
+            <input id="gif-search" class="gif-search" type="search" placeholder="Search GIPHY…" aria-label="Search GIFs" autocomplete="off" />
+            <div id="gif-grid" class="gif-grid"></div>
+            <div id="gif-msg" class="gif-msg" hidden></div>
+          </div>
+          <div id="gif-paste" class="gif-paste" hidden>
+            <p id="gif-paste-help"></p>
+            <a id="gif-open" class="gif-open" target="_blank" rel="noopener noreferrer">Open site</a>
+            <div class="gif-paste-row"><input id="gif-url" type="url" placeholder="Paste the GIF link here" aria-label="GIF link" autocomplete="off" /><button id="gif-url-go" class="vp-btn" type="button">Use</button></div>
+            <img id="gif-url-prev" class="gif-url-prev" alt="" hidden />
+          </div>
+        </div>
         <div id="attach-preview" class="attach-preview" hidden>
           <img id="attach-thumb" alt="Selected photo" />
-          <span>Photo ready. Add a caption if you like, then send.</span>
+          <span id="attach-text">Photo ready. Add a caption if you like, then send.</span>
           <button id="attach-remove" class="icon-btn" type="button" aria-label="Remove photo" title="Remove photo">✕</button>
         </div>
         <div id="video-preview" class="attach-preview video-preview" hidden>
@@ -2543,6 +2602,7 @@ html[data-theme="rain"] .chat-header { border-bottom: 1px solid rgb(150 200 245 
           <button class="more-item" role="menuitem" type="button" data-act="photos"><span class="mi ph"></span><span>Photos</span></button>
           <button class="more-item" role="menuitem" type="button" data-act="videos"><span class="mi ft"></span><span>Videos</span></button>
           <button class="more-item" role="menuitem" type="button" data-act="voice"><span class="mi vm"></span><span>Voice Memos</span></button>
+          <button class="more-item" role="menuitem" type="button" data-act="gif"><span class="mi gf"></span><span>GIFs</span></button>
         </div>
         <div class="composer-box">
           <button id="emoji-btn" class="emoji-btn" type="button" aria-label="Open animated emoticons" title="Emoticons">
@@ -2585,7 +2645,7 @@ html[data-theme="rain"] .chat-header { border-bottom: 1px solid rgb(150 200 245 
   var hist = [];
   function pctOf(m) { for (var i = 0; i < MULTS.length; i++) if (MULTS[i].m === m) return MULTS[i].p; return 0; }
   var MIN_BET = 2;
-  var fmt = function (n) { return Number(n).toLocaleString('en-US'); };
+  var fmt = function (n) { n = Number(n); return n >= 9e18 ? '∞' : n.toLocaleString('en-US'); };
   var reduce = function () { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
 
   /* ---------------- sound (WebAudio) ---------------- */
@@ -3807,7 +3867,24 @@ function appendMentions(node, text) {
 }
 
 /** Turns message text into text + animated emoticon images. Only known emoticon names are accepted. */
+const GIF_HOSTS = /^(media\d*\.giphy\.com|i\.giphy\.com|media\.tenor\.com|c\.tenor\.com|i\.gifer\.com|media\.gifer\.com)$/i;
+function gifUrlOk(u) {
+  try {
+    const x = new URL(u);
+    return x.protocol === 'https:' && GIF_HOSTS.test(x.hostname) && /\.(gif|webp|mp4)(\?.*)?$/i.test(x.pathname + x.search) && !/\.mp4/i.test(x.pathname);
+  } catch (e) { return false; }
+}
 function renderContent(content) {
+  const lines = content.split('\n');
+  const lastLine = lines[lines.length - 1].trim();
+  if (lines.length > 1 || /^https:\/\//.test(lastLine)) {
+    if (gifUrlOk(lastLine)) {
+      const rest = lines.slice(0, -1).join('\n').trim();
+      const box = rest ? renderContent(rest) : el('div', { class: 'msg-text' });
+      box.append(el('img', { class: 'msg-gif', attrs: { src: lastLine, alt: 'GIF', loading: 'lazy', referrerpolicy: 'no-referrer', draggable: 'false' } }));
+      return box;
+    }
+  }
   const box = el('div', { class: 'msg-text' });
   const leftover = content.replace(MINICON_TOKEN, (all, id) => (MINICON_NAMES.has(id) ? '' : all)).trim();
   const onlyEmoticons = leftover === '';
@@ -3923,6 +4000,7 @@ function freshState() {
     undoUntil: new Map(),  // message id -> time when its Undo button stops working (messages I just sent)
     pendingVideo: null,    // video chosen but not sent yet
     uploadingVideo: false,
+    pendingGif: null,      // GIF chosen but not sent yet (a web link)
     pendingImage: null,    // photo chosen but not sent yet
     stick: true,           // is the person looking at the newest messages?
     sending: false,
@@ -4287,7 +4365,9 @@ async function startApp(user) {
   try { await startVuln(); } catch (e) { /* the VULNERABLE quest is optional too */ }
   try { await loadDaily(); } catch (e) { /* daily rewards are optional too */ }
   try { await loadGamble(); } catch (e) { /* Orb Gamble is optional too */ }
-  await openAnnouncements();     // ChatWorld opens on the Announcements tab
+  let routed = false;
+  try { routed = await applyRoute(location.pathname); } catch (e) { routed = false; }   // open the page named in the web address
+  if (!routed) await openAnnouncements();     // otherwise ChatWorld opens on the Announcements tab
   setTimeout(() => { if (state.daily && state.daily.can && $('#modal').hidden) openDaily(); }, 900);   // the daily reward pops up once when you open ChatWorld
 }
 
@@ -4929,10 +5009,10 @@ function lbBody(card, d, err) {
         el('span', { class: 'lb-rank', text: medal }),
         makeAvatar(prof),
         el('span', { class: 'lb-name' }, el('b', { text: nameOf(prof) + (r.id === myId ? ' (you)' : '') }), el('small', { text: '@' + r.username })),
-        el('span', { class: 'lb-orbs' }, el('span', { class: 'orb' }), String(Number(r.balance).toLocaleString()))));
+        el('span', { class: 'lb-orbs' }, el('span', { class: 'orb' }), fmtOrbs(r.balance))));
     }
     body.append(list);
-    if (d.me && !d.rows.some((r) => r.id === myId)) body.append(el('div', { class: 'lb-me', text: 'You are #' + Number(d.me.rank).toLocaleString() + ' with ' + Number(d.me.balance).toLocaleString() + ' Orbs.' }));
+    if (d.me && !d.rows.some((r) => r.id === myId)) body.append(el('div', { class: 'lb-me', text: 'You are #' + Number(d.me.rank).toLocaleString() + ' with ' + fmtOrbs(d.me.balance) + ' Orbs.' }));
     else if (!d.me) body.append(el('div', { class: 'lb-me', text: 'Earn some Orbs to join the leaderboard!' }));
   }
   card.append(body);
@@ -4962,9 +5042,12 @@ function renderOrbPill() {
   const pill = $('#orb-pill');
   const ok = !!(state.user && state.shop && !state.shop.error);
   pill.hidden = !ok;
-  if (ok) $('#orb-count').textContent = state.shop.balance.toLocaleString();
+  if (ok) $('#orb-count').textContent = fmtOrbs(state.shop.balance);
 }
 
+// 9,000,000,000,000,000,000 is the top the database can hold ("infinite" Orbs); show it as the infinity sign
+const ORB_CAP = 9e18;
+function fmtOrbs(n) { n = Number(n); return n >= ORB_CAP ? '∞' : n.toLocaleString(); }
 function floatOrb(text, up) {
   const pill = $('#orb-pill');
   const tag = el('span', { class: 'orb-float ' + (up ? 'up' : 'down'), text });
@@ -4980,7 +5063,7 @@ function setBalance(n) {
   s.balance = n;
   const pill = $('#orb-pill'), count = $('#orb-count');
   const token = ++orbCountToken;
-  if (Math.abs(n - old) > 3) {
+  if (Math.abs(n - old) > 3 && Math.abs(n - old) < 1e9) {
     const t0 = performance.now();
     const step = (t) => {
       if (token !== orbCountToken) return;
@@ -4989,15 +5072,15 @@ function setBalance(n) {
       if (k < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
-    setTimeout(() => { if (token === orbCountToken) count.textContent = n.toLocaleString(); }, 600);
+    setTimeout(() => { if (token === orbCountToken) count.textContent = fmtOrbs(n); }, 600);
   } else {
-    count.textContent = n.toLocaleString();
+    count.textContent = fmtOrbs(n);
   }
   if (n !== old) {
     pill.classList.remove('orb-gain', 'orb-spend');
     void pill.offsetWidth;                       // restart the animation
     pill.classList.add(n > old ? 'orb-gain' : 'orb-spend');
-    floatOrb((n > old ? '+' : '−') + Math.abs(n - old).toLocaleString(), n > old);
+    floatOrb((n > old ? '+' : '−') + (Math.abs(n - old) >= 1e15 ? '∞' : Math.abs(n - old).toLocaleString()), n > old);
     setTimeout(() => pill.classList.remove('orb-gain', 'orb-spend'), 700);
   }
   if (state.chat.type === 'shop') renderShop();
@@ -5111,7 +5194,7 @@ function renderShop() {
 
   page.append(el('div', { class: 'shop-top' },
     el('div', { class: 'shop-balance' },
-      el('div', { class: 'big' }, el('span', { class: 'orb' }), el('span', { text: s.balance.toLocaleString() })),
+      el('div', { class: 'big' }, el('span', { class: 'orb' }), el('span', { text: fmtOrbs(s.balance) })),
       el('small', { text: 'Your Orbs. You earn 2 every minute while ChatWorld is open and visible.' })),
     el('div', { class: 'shop-preview' },
       el('div', { class: 'sp-title' }, 'Preview',
@@ -8537,7 +8620,8 @@ function toggleDing() {
 //  Off until you press the music button; remembers your choice. Quietens itself during calls, livestreams
 //  and while a video or voice message is playing.
 // ---------------------------------------------------------------------------
-const MUSIC_FILE = 'music.mp3', MUSIC_VOLUME = 0.35;
+const SITE_ROOT = /^https?:$/.test(location.protocol) ? location.origin + '/' : '';   // web addresses like /group/5 must not change where files are found
+const MUSIC_FILE = SITE_ROOT + 'music.mp3', MUSIC_VOLUME = 0.35;
 const music = { on: false, loading: false, buf: null, src: null, gain: null, el: null, playing: false, ducked: false, media: new Set(), wait: false };
 try { music.on = localStorage.getItem('chatworld-music') === 'on'; } catch (e) { /* ignore */ }
 
@@ -8826,7 +8910,49 @@ async function loadOlder() {
 // =====================================================================
 //  DRAWING MESSAGES
 // =====================================================================
+// ---------- Web addresses: /shop, /feed, /username ... ----------
+const ROUTE_WORDS = { announcements: 'announce', global: 'global', shop: 'shop', feed: 'feed', polls: 'polls' };
+function routeFor(chat) {
+  if (!chat) return '/';
+  switch (chat.type) {
+    case 'announce': return '/';
+    case 'global': return '/global';
+    case 'shop': return '/shop';
+    case 'feed': return '/feed';
+    case 'polls': return '/polls';
+    case 'group': return '/group/' + encodeURIComponent(chat.id);
+    case 'dm': { const p = state.profiles.get(chat.id); return p && p.username ? '/' + encodeURIComponent(p.username) : null; }
+  }
+  return null;
+}
+let urlSynced = false;
+function syncUrl() {
+  try {
+    if (location.protocol === 'file:' || !state.user) return;
+    const want = routeFor(state.chat);
+    if (!want) return;
+    if (location.pathname !== want) history[urlSynced ? 'pushState' : 'replaceState'](null, '', want + location.search.replace(/^\?\/.*$/, ''));
+    urlSynced = true;
+  } catch (e) { /* addresses are only a nicety */ }
+}
+/** Opens the page for a web address. Returns false when the address matches nothing. */
+async function applyRoute(path) {
+  const parts = String(path || '/').split('/').filter(Boolean).map((x) => { try { return decodeURIComponent(x); } catch (e) { return x; } });
+  if (!parts.length || (parts.length === 1 && parts[0].toLowerCase() === 'index.html')) { await openChat('announce'); return true; }
+  const first = parts[0].toLowerCase();
+  if (parts.length === 1 && ROUTE_WORDS[first]) { await openChat(ROUTE_WORDS[first]); return true; }
+  if (first === 'group' && parts[1] && state.groups.has(parts[1])) { await openChat('group', parts[1]); return true; }
+  if (parts.length === 1) {
+    const hit = [...state.profiles.values()].find((p) => p.username && p.username.toLowerCase() === first);
+    if (hit && hit.id !== state.user.id) { await openChat('dm', hit.id); return true; }
+    if (hit) { openProfile(hit.id); return true; }
+  }
+  return false;
+}
+window.addEventListener('popstate', () => { if (state.user) applyRoute(location.pathname); });
+
 function renderHeader() {
+  syncUrl();
   const box = $('#chat-title');
   box.replaceChildren();
   box.classList.remove('clickable');
@@ -9035,6 +9161,7 @@ const lastMsg = new Map();      // chat key -> { text, ts }
 function previewText(m) {
   const mine = m.sender_id === state.user.id;
   let t = String(m.content || '').replace(/\s+/g, ' ').trim();
+  if (gifUrlOk(t.split(' ').pop())) t = t.slice(0, t.length - t.split(' ').pop().length).trim() || '🖼️ GIF';
   if (!t) t = m.image_path ? '📷 Photo' : m.video_path ? '🎬 Video' : m.audio_path ? '🎤 Voice message' : '';
   return t ? (mine ? 'You: ' : '') + t.slice(0, 70) : '';
 }
@@ -9287,9 +9414,10 @@ async function openModTools(p) {
     const { data: u, error } = await db.rpc('mod_user_info', { target: p.id });
     if (error || !u) { info.textContent = modErrorText(error || {}); return; }
     const muted = u.muted_until && new Date(u.muted_until) > new Date();
-    info.textContent = 'GRINDER tag: ' + (u.grinder ? 'yes' : 'no') + '  ·  Orbs: ' + u.orbs + '  ·  Shadow banned: ' + (u.shadow ? 'yes' : 'no') +
+    info.textContent = 'GRINDER tag: ' + (u.grinder ? 'yes' : 'no') + '  ·  Orbs: ' + fmtOrbs(u.orbs) + '  ·  Shadow banned: ' + (u.shadow ? 'yes' : 'no') +
       '  ·  Muted: ' + (muted ? 'until ' + new Date(u.muted_until).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'no') + '  ·  Banned: ' + (u.banned ? 'yes' : 'no') + '  ·  Items owned: ' + (u.owned || []).length;
-    const orbs = el('input', { attrs: { type: 'number', step: '1', placeholder: 'Orbs (e.g. 500 or -100)', 'aria-label': 'Orbs to give' } });
+    const orbs = el('input', { attrs: { type: 'text', inputmode: 'text', autocomplete: 'off', placeholder: 'Any number (500, -100) or infinite', 'aria-label': 'Orbs to give' } });
+    const giveOrbs = (amount) => run(() => db.rpc('mod_give_orbs', { target: p.id, amount }), (b) => 'Done. They now have ' + fmtOrbs(b) + ' Orbs.');
     const items = el('select', { attrs: { 'aria-label': 'Shop item' } }, el('option', { text: 'Loading items…', attrs: { value: '' } }));
     db.from('shop_items').select('id, slot, name').order('slot').order('sort').then(({ data: list }) => {
       items.replaceChildren(...(list || []).map((it) => el('option', { text: it.slot + ': ' + it.name + (u.owned && u.owned.includes(it.id) ? '  (owned)' : ''), attrs: { value: it.id } })));
@@ -9299,7 +9427,14 @@ async function openModTools(p) {
       el('h4', { class: 'set-sec', text: 'Tags and items' }),
       btn(vuln.set.has(p.id) ? 'Remove VULNERABLE tag' : 'Give VULNERABLE tag', () => run(() => db.rpc('mod_set_vulnerable', { target: p.id, on_off: !vuln.set.has(p.id) }), vuln.set.has(p.id) ? 'VULNERABLE tag removed.' : 'VULNERABLE tag given.', () => { if (vuln.set.has(p.id)) vuln.set.delete(p.id); else vuln.set.add(p.id); rerenderTags(); })),
       btn(u.grinder ? 'Remove GRINDER tag' : 'Give GRINDER tag', () => run(() => db.rpc('mod_set_grinder', { target: p.id, on_off: !u.grinder }), u.grinder ? 'GRINDER tag removed.' : 'GRINDER tag given.')),
-      el('div', { class: 'mod-row' }, orbs, btn('Give Orbs', () => { const n = parseInt(orbs.value, 10); if (!n) { toast('Type a number first.', 'error'); return; } run(() => db.rpc('mod_give_orbs', { target: p.id, amount: n }), (b) => 'Done. They now have ' + b + ' Orbs.'); })),
+      el('div', { class: 'mod-row' }, orbs,
+        btn('Give Orbs', () => {
+          const t = orbs.value.trim().replace(/[,\s]/g, '');
+          if (/^(infinite|infinity|inf|∞)$/i.test(t)) { giveOrbs('infinite'); return; }
+          if (!/^-?\d{1,19}$/.test(t) || /^-?0+$/.test(t)) { toast('Type a whole number (like 500 or -100), or the word infinite.', 'error'); return; }
+          giveOrbs(t);
+        }),
+        btn('Give ∞', () => { if (confirm('Give ' + (p.display_name || p.username || 'this person') + ' infinite Orbs?')) giveOrbs('infinite'); })),
       el('div', { class: 'mod-row' }, items,
         btn('Give', () => items.value && run(() => db.rpc('mod_set_item', { target: p.id, item: items.value, on_off: true }), 'Item given.')),
         btn('Remove', () => items.value && run(() => db.rpc('mod_set_item', { target: p.id, item: items.value, on_off: false }), 'Item removed.'))),
@@ -9329,6 +9464,7 @@ async function modSetBan(p, ban) {
 //  SENDING MESSAGES
 // =====================================================================
 function clearPendingImage(keepUrl = false) {
+  state.pendingGif = null; $('#attach-text').textContent = 'Photo ready. Add a caption if you like, then send.';
   if (state.pendingImage && !keepUrl) URL.revokeObjectURL(state.pendingImage.url);
   state.pendingImage = null;
   $('#attach-preview').hidden = true;
@@ -9390,7 +9526,8 @@ async function sendMessage(textOverride) {
   const input = $('#message-input');
   const usingImage = typeof textOverride !== 'string' && state.pendingImage ? state.pendingImage : null;
   const usingVideo = typeof textOverride !== 'string' && state.pendingVideo ? state.pendingVideo : null;
-  const text = (typeof textOverride === 'string' ? textOverride : input.value).trim();
+  const usingGif = typeof textOverride !== 'string' && state.pendingGif ? state.pendingGif : null;
+  const text = ((typeof textOverride === 'string' ? textOverride : input.value).trim() + (usingGif ? '\n' + usingGif : '')).trim();
   if ((!text && !usingImage && !usingVideo) || state.sending) return;
   if (isBlockedDm()) { toast('You blocked this person. Unblock them in their profile to chat.', 'error'); return; }
 
@@ -9479,6 +9616,7 @@ async function sendMessage(textOverride) {
   state.lastSendAt = Date.now(); slowStart();
   if (replyTo === replying) clearReply();
   if (typeof textOverride !== 'string') { input.value = ''; autosize(); }
+  if (usingGif && state.pendingGif === usingGif) clearPendingImage();
   if (usingImage) {
     // Show our own photo straight away from this device (no need to download it again).
     signedLinks.set(imagePath, { url: usingImage.url, until: Date.now() + 50 * 60 * 1000 });
@@ -9504,6 +9642,7 @@ const MENU_ICONS = {
   facetime: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="M16 10.5l6-3.5v10l-6-3.5z"/></svg>',
   photos: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.8"/><path d="M21 15l-5-5L5 21"/></svg>',
   videos: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="M16 10.5l6-3.5v10l-6-3.5z"/></svg>',
+  gif: '<span style="font-weight:800;font-size:12px;letter-spacing:.3px">GIF</span>',
   voice: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
 };
 const PLAY_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
@@ -9517,11 +9656,102 @@ function toggleMoreMenu(open) {
   if (want) { const first = menu.querySelector('.more-item'); if (first) first.focus(); }
 }
 
+// =====================================================================
+//  GIF PICKER (GIPHY search; Tenor and Gifer by pasting a link)
+// =====================================================================
+// GIPHY needs a free key (developers.giphy.com > Create an API key > choose "API"). Paste it between the quotes.
+// It is meant to be public, so it is fine to leave it in this file.
+const GIPHY_KEY = '';
+const gifUi = { src: null, timer: null, token: 0 };
+function giphyKey() { let k = GIPHY_KEY; if (!k) { try { k = localStorage.getItem('cw_giphy_key') || ''; } catch (e) {} } return k.trim(); }
+function gifShow(which) {
+  $('#gif-sources').hidden = which !== 'sources';
+  $('#gif-browse').hidden = which !== 'browse';
+  $('#gif-paste').hidden = which !== 'paste';
+  $('#gif-back').hidden = which === 'sources';
+  if (which === 'sources') $('#gif-title').textContent = 'Choose where the GIFs come from';
+}
+function openGifPanel() {
+  if (typeof closeEmojiPanel === 'function') try { closeEmojiPanel(); } catch (e) {}
+  $('#gif-panel').hidden = false; gifShow('sources');
+}
+function closeGifPanel() { $('#gif-panel').hidden = true; }
+function pickGif(url) {
+  if (!gifUrlOk(url)) { toast('That GIF link is not supported.', 'error'); return; }
+  clearPendingImage();
+  state.pendingGif = url;
+  $('#attach-thumb').src = url;
+  $('#attach-text').textContent = 'GIF ready. Add a caption if you like, then send.';
+  $('#attach-preview').hidden = false;
+  closeGifPanel();
+  $('#message-input').focus();
+}
+function gifMsg(text, withKey) {
+  const m = $('#gif-msg'); m.hidden = !text; m.textContent = text || '';
+  if (withKey) {
+    const inp = el('input', { attrs: { type: 'text', placeholder: 'Paste your GIPHY key here', 'aria-label': 'GIPHY key' } });
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); try { localStorage.setItem('cw_giphy_key', inp.value.trim()); } catch (x) {} gifLoad(); } });
+    m.append(inp);
+  }
+}
+async function gifLoad() {
+  const grid = $('#gif-grid'); const q = $('#gif-search').value.trim();
+  const key = giphyKey();
+  grid.innerHTML = ''; gifMsg('');
+  if (!key) { gifMsg('GIPHY is not set up yet. The site owner needs a free GIPHY key (see README Part 89). To try it on this device only, paste a key and press Enter:', true); return; }
+  const my = ++gifUi.token;
+  gifMsg('Loading…');
+  try {
+    const url = 'https://api.giphy.com/v1/gifs/' + (q ? 'search' : 'trending') + '?api_key=' + encodeURIComponent(key) + '&limit=24&rating=pg-13' + (q ? '&q=' + encodeURIComponent(q) : '');
+    const r = await fetch(url);
+    if (!r.ok) throw new Error('bad');
+    const j = await r.json();
+    if (my !== gifUi.token) return;
+    const list = (j.data || []).map((g) => ({ thumb: g.images && (g.images.fixed_width_small || g.images.fixed_width || {}).url, full: g.images && (g.images.downsized || g.images.fixed_height || g.images.original || {}).url })).filter((g) => g.thumb && g.full);
+    gifMsg(list.length ? '' : 'No GIFs found. Try another word.');
+    for (const g of list) {
+      const b = el('button', { attrs: { type: 'button', 'aria-label': 'Use this GIF' } }, el('img', { attrs: { src: g.thumb, alt: '', loading: 'lazy' } }));
+      b.addEventListener('click', () => pickGif(g.full.split('?')[0].replace(/^http:/, 'https:')));
+      grid.append(b);
+    }
+  } catch (e) {
+    if (my === gifUi.token) gifMsg('Could not load GIFs. Check your internet or your GIPHY key.');
+  }
+}
+function gifChoose(src) {
+  gifUi.src = src;
+  if (src === 'giphy') {
+    $('#gif-title').textContent = 'GIPHY'; gifShow('browse'); $('#gif-search').value = ''; gifLoad(); return;
+  }
+  const t = src === 'tenor';
+  $('#gif-title').textContent = t ? 'Tenor' : 'Gifer';
+  $('#gif-paste-help').textContent = t
+    ? 'Tenor closed its search for other websites on June 30, 2026, so ChatWorld cannot show Tenor GIFs here. Open Tenor, right-click (or long-press) a GIF, choose "Copy image address", and paste it below.'
+    : 'Gifer has no search for other websites. Open Gifer, right-click (or long-press) a GIF, choose "Copy image address", and paste it below. It should start with https://i.gifer.com/';
+  const a = $('#gif-open'); a.href = t ? 'https://tenor.com/' : 'https://gifer.com/en/gifs'; a.textContent = 'Open ' + (t ? 'Tenor' : 'Gifer');
+  $('#gif-url').value = ''; $('#gif-url-prev').hidden = true;
+  gifShow('paste');
+}
+function gifUrlCheck() {
+  const v = $('#gif-url').value.trim(), pv = $('#gif-url-prev');
+  if (gifUrlOk(v)) { pv.src = v; pv.hidden = false; return true; }
+  pv.hidden = true; return false;
+}
+function initGifPanel() {
+  $('#gif-close').addEventListener('click', closeGifPanel);
+  $('#gif-back').addEventListener('click', () => gifShow('sources'));
+  document.querySelectorAll('#gif-sources .gif-src').forEach((b) => b.addEventListener('click', () => gifChoose(b.dataset.src)));
+  $('#gif-search').addEventListener('input', () => { clearTimeout(gifUi.timer); gifUi.timer = setTimeout(gifLoad, 350); });
+  $('#gif-url').addEventListener('input', gifUrlCheck);
+  $('#gif-url-go').addEventListener('click', () => { if (gifUrlCheck()) pickGif($('#gif-url').value.trim()); else toast('Paste a direct GIF link from giphy, tenor or gifer (it should end in .gif).', 'error'); });
+}
+
 function moreMenuAction(act) {
   toggleMoreMenu(false);
   if (act === 'photos') { $('#image-input').click(); return; }
   if (act === 'videos') { $('#video-input').click(); return; }
   if (act === 'voice') { openVoiceMemo(); return; }
+  if (act === 'gif') { openGifPanel(); return; }
   if (act === 'facetime') {
     const t = state.chat;
     if (!callsOn()) { toast('Calls are turned off. Turn them on from the call button.', 'error'); return; }
@@ -10983,7 +11213,7 @@ function bindUI() {
   let leftTabAt = 0, startVersion = null, updating = false;
   const siteVersion = async () => {
     try {
-      const r = await fetch(location.pathname, { method: 'HEAD', cache: 'no-store' });
+      const r = await fetch(SITE_ROOT || location.pathname, { method: 'HEAD', cache: 'no-store' });
       if (!r.ok) return null;
       return (r.headers.get('etag') || '') + '|' + (r.headers.get('last-modified') || '') + '|' + (r.headers.get('content-length') || '');
     } catch (e) { return null; }
@@ -10991,7 +11221,7 @@ function bindUI() {
   siteVersion().then((v) => { if (v && v !== '||') startVersion = v; });
   const safeToRefresh = () => {
     const typed = ['#message-input', '#announce-input', '#poll-q'].some((id) => { const box = $(id); return box && box.value.trim(); });
-    return !(arena || call || incoming || state.uploadingVideo || state.pendingImage || state.pendingVideo || voice.rec || voice.blob || voice.sending || typed);
+    return !(arena || call || incoming || state.uploadingVideo || state.pendingImage || state.pendingGif || state.pendingVideo || voice.rec || voice.blob || voice.sending || typed);
   };
   document.addEventListener('visibilitychange', async () => {
     if (document.visibilityState === 'hidden') { leftTabAt = Date.now(); return; }
@@ -11032,6 +11262,7 @@ function bindUI() {
     choosePhotoForChat(file);
   });
   $('#attach-remove').addEventListener('click', () => clearPendingImage());
+  initGifPanel();
   // Videos in chat
   $('#video-input').addEventListener('change', (e) => {
     const file = e.target.files[0];
