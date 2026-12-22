@@ -796,8 +796,12 @@ html.has-notice .settings-card { height: calc(100dvh - var(--nb, 0px)); max-heig
 .gif-src.klipy { background: linear-gradient(135deg, #16a34a, #0f766e); }
 .gif-src:hover { filter: brightness(1.12); }
 .gif-search { width: 100%; height: 38px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg-3); color: var(--text); font-size: 15px; }
-.gif-grid { margin-top: 8px; flex: 1; min-height: 0; overflow-y: auto; columns: 2; column-gap: 6px; -webkit-overflow-scrolling: touch; }
-.gif-grid button { display: block; width: 100%; margin: 0 0 6px; padding: 0; border: 0; border-radius: 8px; overflow: hidden; break-inside: avoid; background: var(--bg-4); }
+.gif-cats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; padding-bottom: 2px; max-height: 118px; overflow-y: auto; overflow-x: hidden; flex-shrink: 0; overscroll-behavior: contain; }
+.gif-cat { padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg-3); color: var(--text); font-size: 13px; font-weight: 600; white-space: nowrap; }
+.gif-cat:hover { background: var(--bg-4); }
+.gif-cat.on { background: var(--accent-grad); border-color: transparent; color: #fff; }
+.gif-grid { margin-top: 8px; flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; align-content: start; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+.gif-grid button { display: block; width: 100%; margin: 0; padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: var(--bg-4); align-self: start; }
 .gif-grid img { display: block; width: 100%; height: auto; }
 .gif-msg { margin-top: 8px; color: var(--muted); font-size: 13px; }
 .gif-msg input { width: 100%; height: 36px; margin-top: 6px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg-3); color: var(--text); }
@@ -894,6 +898,26 @@ html.has-notice .settings-card { height: calc(100dvh - var(--nb, 0px)); max-heig
 .lightbox img { max-width: 94vw; max-height: 92dvh; border-radius: 10px; }
 
 .photo-actions { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 4px 0 6px; }
+/* Profile photo editor (zoom, move, choose) */
+.crop-overlay { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 16px; background: rgba(3,6,20,.82); overflow-y: auto; }
+.crop-card { width: min(380px, 100%); max-height: 100%; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; align-items: center; padding: 18px; border-radius: 20px; background: var(--bg-2); border: 1px solid var(--line); box-shadow: 0 20px 60px rgba(0,0,0,.6); animation: pop .15s ease-out; }
+.crop-card h3 { margin: 0; font-size: 18px; }
+.crop-card .field-note { margin: 0; text-align: center; }
+.crop-view { position: relative; overflow: hidden; border-radius: 18px; background: #fff; cursor: grab; touch-action: none; user-select: none; outline-offset: 3px; }
+.crop-view.drag { cursor: grabbing; }
+.crop-canvas { display: block; }
+.crop-guide { position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 999px rgba(5,8,25,.62); border: 2px solid rgba(255,255,255,.9); pointer-events: none; }
+.crop-zoom-row { display: flex; align-items: center; gap: 10px; width: 100%; }
+.crop-zoom { flex: 1; min-width: 0; accent-color: #22c55e; height: 28px; }
+.crop-links { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.crop-links .btn { width: auto; padding: 8px 12px; font-size: 14px; }
+.crop-card .crop-use { position: static; margin-top: 4px; }
+.crop-card > .btn-ghost { width: 100%; }
+/* Save changes (edit profile): big, bright and always visible at the bottom of the card */
+.modal-card .save-changes-btn, .crop-card .crop-use { position: sticky; bottom: 0; z-index: 5; width: 100%; min-height: 52px; margin-top: 14px; font-size: 17px; font-weight: 800; letter-spacing: .2px; color: #04210f; background: linear-gradient(180deg, #4ade80, #22c55e); border: 2px solid #bbf7d0; border-radius: 14px; box-shadow: 0 0 0 4px rgba(34,197,94,.22), 0 8px 24px rgba(34,197,94,.45); }
+.modal-card .save-changes-btn:hover:not(:disabled), .crop-card .crop-use:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+.modal-card .save-changes-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.modal-card .save-changes-btn:disabled { opacity: .7; }
 .modal-card .photo-actions .btn { width: auto; padding: 8px 14px; font-size: 14px; }
 
 /* ---------- Display names ---------- */
@@ -1710,7 +1734,7 @@ input:focus, textarea:focus { border-color: var(--mint); box-shadow: 0 0 0 3px r
 
 /* ----- picture link above Public (the Deformed Nose Games banner) ----- */
 .made-wrap { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
-.made-sub { font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 1px; white-space: nowrap; }
+.made-sub { font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 1px; }
 .ads-wrap { padding: 0 14px 6px; display: flex; gap: 8px; align-items: stretch; }
 .ads-wrap .ads-link { width: auto; flex: 1 1 0; min-width: 0; }
 .ads-wrap .ads-pals { flex: 0 0 36%; background: #1a142e; display: grid; place-items: center; }
@@ -2457,7 +2481,7 @@ html[data-theme="rain"] .chat-header { border-bottom: 1px solid rgb(150 200 245 
         <div class="brand brand-sm">
           <span class="logo-img logo-sm" role="img" aria-label="ChatWorld 2"></span>
           <h1 class="sr-only">ChatWorld</h1>
-          <span class="made-wrap"><span class="made-by">Made By Isaac</span><span class="made-sub">The Original Of ChatPals</span></span>
+          <span class="made-wrap"><span class="made-by">Made By Isaac</span><span class="made-sub">ChatWorld - Where it started before ChatPals</span></span>
         </div>
         <button id="sidebar-close" class="icon-btn only-mobile" type="button" aria-label="Close menu">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -2581,6 +2605,7 @@ html[data-theme="rain"] .chat-header { border-bottom: 1px solid rgb(150 200 245 
           </div>
           <div id="gif-browse" hidden>
             <input id="gif-search" class="gif-search" type="search" placeholder="Search GIPHY…" aria-label="Search GIFs" autocomplete="off" />
+            <div id="gif-cats" class="gif-cats" role="group" aria-label="GIF categories"></div>
             <div id="gif-grid" class="gif-grid"></div>
             <div id="gif-msg" class="gif-msg" hidden></div>
           </div>
@@ -3439,6 +3464,112 @@ async function prepareImage(file, { square = false, maxSide = CHAT_IMG_MAX } = {
   if (blob.size > 4.5 * 1024 * 1024) blob = await draw(Math.min(maxSide, 1280), 0.65); // keep under the 5 MB storage limit
   if (source.close) source.close();
   return { blob, url: URL.createObjectURL(blob) };
+}
+
+
+/** Profile photo editor: zoom, move around, then choose. Resolves with { blob, url } (like prepareImage) or null if cancelled. */
+async function cropAvatar(firstFile) {
+  let source = await loadBitmapFor(firstFile);
+  return new Promise((resolve) => {
+    const V = Math.max(200, Math.min(300, innerWidth - 72));
+    let zoom = 1, ox = 0, oy = 0, done = false;
+    const MAXZ = 5;
+    const canvas = el('canvas', { class: 'crop-canvas' });
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    canvas.width = canvas.height = Math.round(V * dpr);
+    canvas.style.width = canvas.style.height = V + 'px';
+    const ctx = canvas.getContext('2d');
+    const base = () => V / Math.min(source.width, source.height);          // scale at which the picture just covers the square
+    const sc = () => base() * zoom;
+    const clamp = () => {
+      ox = Math.min(0, Math.max(V - source.width * sc(), ox));
+      oy = Math.min(0, Math.max(V - source.height * sc(), oy));
+    };
+    const draw = () => {
+      clamp();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, V, V);
+      ctx.drawImage(source, ox, oy, source.width * sc(), source.height * sc());
+    };
+    const reset = () => { zoom = 1; ox = (V - source.width * sc()) / 2; oy = (V - source.height * sc()) / 2; slider.value = '1'; draw(); };
+    const setZoom = (z) => {
+      z = Math.min(MAXZ, Math.max(1, z));
+      const cx = (V / 2 - ox) / sc(), cy = (V / 2 - oy) / sc();           // keep the middle of the view where it is
+      zoom = z; ox = V / 2 - cx * sc(); oy = V / 2 - cy * sc();
+      slider.value = String(zoom); draw();
+    };
+
+    const slider = el('input', { class: 'crop-zoom', attrs: { type: 'range', min: '1', max: String(MAXZ), step: '0.01', value: '1', 'aria-label': 'Zoom' } });
+    slider.addEventListener('input', () => setZoom(parseFloat(slider.value)));
+    const minus = el('button', { class: 'icon-btn', text: '−', attrs: { type: 'button', 'aria-label': 'Zoom out' }, on: { click: () => setZoom(zoom - 0.25) } });
+    const plus = el('button', { class: 'icon-btn', text: '+', attrs: { type: 'button', 'aria-label': 'Zoom in' }, on: { click: () => setZoom(zoom + 0.25) } });
+
+    const guide = el('div', { class: 'crop-guide' });
+    const view = el('div', { class: 'crop-view', attrs: { tabindex: '0', 'aria-label': 'Drag to move the photo. Use the zoom slider to zoom.' } }, canvas, guide);
+    view.style.width = view.style.height = V + 'px';
+
+    // drag to move, two fingers to pinch-zoom, wheel to zoom
+    const ptrs = new Map(); let pinch = 0;
+    view.addEventListener('pointerdown', (e) => { view.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]); pinch = 0; view.classList.add('drag'); });
+    view.addEventListener('pointermove', (e) => {
+      if (!ptrs.has(e.pointerId)) return;
+      const prev = ptrs.get(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+      if (ptrs.size === 1) { ox += e.clientX - prev[0]; oy += e.clientY - prev[1]; draw(); }
+      else if (ptrs.size === 2) {
+        const [a, b] = [...ptrs.values()]; const d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+        if (pinch) setZoom(zoom * (d / pinch)); pinch = d;
+      }
+    });
+    const up = (e) => { ptrs.delete(e.pointerId); pinch = 0; if (!ptrs.size) view.classList.remove('drag'); };
+    view.addEventListener('pointerup', up); view.addEventListener('pointercancel', up);
+    view.addEventListener('wheel', (e) => { e.preventDefault(); setZoom(zoom * (e.deltaY < 0 ? 1.1 : 1 / 1.1)); }, { passive: false });
+    view.addEventListener('keydown', (e) => {
+      const k = { ArrowLeft: [40, 0], ArrowRight: [-40, 0], ArrowUp: [0, 40], ArrowDown: [0, -40] }[e.key];
+      if (k) { e.preventDefault(); ox += k[0]; oy += k[1]; draw(); }
+      else if (e.key === '+' || e.key === '=') setZoom(zoom + 0.25); else if (e.key === '-') setZoom(zoom - 0.25);
+    });
+
+    const picker = el('input', { attrs: { type: 'file', accept: 'image/jpeg,image/png,image/webp,image/gif', hidden: '' } });
+    picker.addEventListener('change', async () => {
+      const f = picker.files[0]; picker.value = ''; if (!f) return;
+      try { const nb = await loadBitmapFor(f); if (source.close) source.close(); source = nb; reset(); } catch (err) { toast(err.message, 'error'); }
+    });
+    const finish = (result) => { if (done) return; done = true; document.removeEventListener('keydown', onKey, true); wrap.remove(); resolve(result); };
+    const onKey = (e) => { if (e.key === 'Escape') { e.stopPropagation(); finish(null); } };
+    const use = el('button', { class: 'btn btn-primary save-changes-btn crop-use', text: 'Use this photo', attrs: { type: 'button' } });
+    use.addEventListener('click', () => {
+      const out = document.createElement('canvas'); out.width = out.height = AVATAR_PX;
+      const c = out.getContext('2d'), r = AVATAR_PX / V;
+      c.fillStyle = '#fff'; c.fillRect(0, 0, AVATAR_PX, AVATAR_PX);
+      c.drawImage(source, ox * r, oy * r, source.width * sc() * r, source.height * sc() * r);
+      out.toBlob((blob) => {
+        if (!blob) { toast('That picture could not be prepared.', 'error'); return; }
+        if (source.close) source.close();
+        finish({ blob, url: URL.createObjectURL(blob) });
+      }, 'image/jpeg', 0.9);
+    });
+    const card = el('div', { class: 'crop-card', attrs: { role: 'dialog', 'aria-label': 'Adjust your profile photo' } },
+      el('h3', { text: 'Adjust your photo' }),
+      el('p', { class: 'field-note', text: 'Drag the photo to move it. Zoom with the slider, + and −, a mouse wheel, or two fingers.' }),
+      view,
+      el('div', { class: 'crop-zoom-row' }, minus, slider, plus),
+      el('div', { class: 'crop-links' },
+        el('button', { class: 'btn btn-ghost', text: 'Choose a different photo', attrs: { type: 'button' }, on: { click: () => picker.click() } }),
+        el('button', { class: 'btn btn-ghost', text: 'Reset', attrs: { type: 'button' }, on: { click: reset } }), picker),
+      use,
+      el('button', { class: 'btn btn-ghost', text: 'Cancel', attrs: { type: 'button' }, on: { click: () => { if (source.close) source.close(); finish(null); } } }));
+    const wrap = el('div', { class: 'crop-overlay' }, card);
+    document.body.append(wrap);
+    document.addEventListener('keydown', onKey, true);
+    reset(); view.focus({ preventScroll: true });
+  });
+}
+async function loadBitmapFor(file) {
+  try { return await createImageBitmap(file, { imageOrientation: 'from-image' }); }
+  catch (e1) {
+    try { const u = URL.createObjectURL(file); const im = new Image(); im.src = u; await im.decode(); URL.revokeObjectURL(u); return im; }
+    catch (e2) { throw new Error('That picture could not be opened. Try a different one.'); }
+  }
 }
 
 const randomFileName = () => Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10) + '.jpg';
@@ -9948,17 +10079,43 @@ async function gifLoad() {
     if (my === gifUi.token) gifMsg('Could not load GIFs. Check your internet or your ' + GIF_NAMES[src] + ' key.');
   }
 }
+const GIF_CATS = [
+  ['🔥', 'Trending', ''], ['😂', 'LOL', 'lol'], ['🤣', 'Funny', 'funny'], ['😍', 'Love', 'love'], ['😊', 'Happy', 'happy'], ['😢', 'Sad', 'sad'],
+  ['😡', 'Angry', 'angry'], ['🤩', 'Excited', 'excited'], ['🎉', 'Celebrate', 'celebrate'], ['👍', 'Thumbs up', 'thumbs up'], ['👏', 'Clapping', 'clapping'],
+  ['🤦', 'Facepalm', 'facepalm'], ['🤷', 'Shrug', 'shrug'], ['😮', 'Wow', 'wow'], ['😱', 'OMG', 'omg'], ['😬', 'Cringe', 'cringe'], ['🙄', 'Eye roll', 'eye roll'],
+  ['✅', 'Yes', 'yes'], ['🚫', 'No', 'no'], ['🤔', 'Thinking', 'thinking'], ['😴', 'Tired', 'tired'], ['🥱', 'Bored', 'bored'], ['😎', 'Cool', 'cool'],
+  ['👋', 'Hello', 'hello'], ['👋', 'Goodbye', 'goodbye'], ['🌅', 'Good morning', 'good morning'], ['🌙', 'Good night', 'good night'], ['🙏', 'Thank you', 'thank you'],
+  ['🙇', 'Sorry', 'sorry'], ['🥳', 'Congrats', 'congratulations'], ['🎂', 'Birthday', 'birthday'], ['🎄', 'Christmas', 'christmas'], ['🎆', 'New Year', 'new year'],
+  ['🎃', 'Halloween', 'halloween'], ['💕', 'Hug', 'hug'], ['😘', 'Kiss', 'kiss'], ['💪', 'Workout', 'workout'], ['💃', 'Dance', 'dance'], ['🎮', 'Gaming', 'gaming'],
+  ['🤪', 'Memes', 'meme'], ['🐱', 'Cats', 'cat'], ['🐶', 'Dogs', 'dog'], ['🐼', 'Animals', 'animals'], ['🦆', 'Birds', 'bird'], ['🍕', 'Food', 'food'],
+  ['☕', 'Coffee', 'coffee'], ['⚽', 'Sports', 'sports'], ['🏀', 'Basketball', 'basketball'], ['🏎️', 'Cars', 'cars'], ['🎵', 'Music', 'music'],
+  ['🎬', 'Movies', 'movie'], ['📺', 'TV', 'tv show'], ['🧸', 'Cartoons', 'cartoon'], ['🌸', 'Anime', 'anime'], ['🦸', 'Superhero', 'superhero'],
+  ['🚀', 'Space', 'space'], ['🌊', 'Nature', 'nature'], ['⛈️', 'Weather', 'weather'], ['💰', 'Money', 'money'], ['🏆', 'Winning', 'winning'], ['💀', 'Dead', 'dead'],
+  ['😈', 'Evil', 'evil'], ['🤫', 'Secret', 'secret'], ['👀', 'Looking', 'looking'], ['🔥', 'Fire', 'fire'], ['✨', 'Magic', 'magic'], ['🤖', 'Robots', 'robot'],
+];
+function gifMarkCat(q) {
+  document.querySelectorAll('#gif-cats .gif-cat').forEach((b) => b.classList.toggle('on', b.dataset.q === q && q !== null));
+}
+function buildGifCats() {
+  const box = $('#gif-cats'); if (box.childElementCount) return;
+  GIF_CATS.forEach(([emoji, label, q]) => {
+    const b = el('button', { class: 'gif-cat', text: emoji + ' ' + label, attrs: { type: 'button', 'data-q': q } });
+    b.addEventListener('click', () => { $('#gif-search').value = q; gifMarkCat(q); $('#gif-grid').scrollTop = 0; gifLoad(); });
+    box.append(b);
+  });
+}
 function gifChoose(src) {
   gifUi.src = src;
   $('#gif-title').textContent = GIF_NAMES[src];
   $('#gif-search').placeholder = 'Search ' + GIF_NAMES[src] + '…';
-  gifShow('browse'); $('#gif-search').value = ''; gifLoad();
+  buildGifCats();
+  gifShow('browse'); $('#gif-search').value = ''; gifMarkCat(''); gifLoad();
 }
 function initGifPanel() {
   $('#gif-close').addEventListener('click', closeGifPanel);
   $('#gif-back').addEventListener('click', () => gifShow('sources'));
   document.querySelectorAll('#gif-sources .gif-src').forEach((b) => b.addEventListener('click', () => gifChoose(b.dataset.src)));
-  $('#gif-search').addEventListener('input', () => { clearTimeout(gifUi.timer); gifUi.timer = setTimeout(gifLoad, 350); });
+  $('#gif-search').addEventListener('input', () => { gifMarkCat(null); clearTimeout(gifUi.timer); gifUi.timer = setTimeout(gifLoad, 350); });
 }
 
 function moreMenuAction(act) {
@@ -10349,7 +10506,8 @@ function openProfile(id) {
       if (!file) return;
       errorP.textContent = '';
       try {
-        const prepared = await prepareImage(file, { square: true });
+        const prepared = await cropAvatar(file);      // zoom + move + choose
+        if (!prepared) return;
         if (newPhoto) URL.revokeObjectURL(newPhoto.url);
         newPhoto = prepared; removePhoto = false;
         refreshPreview();
@@ -10379,7 +10537,7 @@ function openProfile(id) {
       swatches.append(s);
     });
 
-    const saveBtn = el('button', { class: 'btn btn-primary', text: 'Save profile', attrs: { type: 'submit' } });
+    const saveBtn = el('button', { class: 'btn btn-primary save-changes-btn', text: 'Save changes', attrs: { type: 'submit' } });
     const form = el('form', { class: 'form', attrs: { novalidate: '' } },
       el('label', { text: 'Profile photo' }),
       el('div', { class: 'photo-actions' }, photoBtn, removeBtn, photoInput),
@@ -10415,7 +10573,7 @@ function openProfile(id) {
         const check = await db.rpc('username_available', { check_name: username });
         if (check.data === false) {
           errorP.textContent = 'That username is taken.';
-          saveBtn.disabled = false; saveBtn.textContent = 'Save profile';
+          saveBtn.disabled = false; saveBtn.textContent = 'Save changes';
           return;
         }
       }
@@ -10433,7 +10591,7 @@ function openProfile(id) {
           errorP.textContent = /bucket/i.test(up.error.message || '')
             ? 'Photos are not set up yet. Run supabase-photos.sql in Supabase (see README.md).'
             : 'Could not upload the photo. Please try again.';
-          saveBtn.disabled = false; saveBtn.textContent = 'Save profile';
+          saveBtn.disabled = false; saveBtn.textContent = 'Save changes';
           return;
         }
         changes.avatar_path = uploadedPath;
@@ -10445,7 +10603,7 @@ function openProfile(id) {
         .update(changes)
         .eq('id', state.user.id).select().single();
 
-      saveBtn.disabled = false; saveBtn.textContent = 'Save profile';
+      saveBtn.disabled = false; saveBtn.textContent = 'Save changes';
       if (error) {
         if (uploadedPath) db.storage.from('avatars').remove([uploadedPath]);   // tidy up the unused upload
         errorP.textContent = error.code === '23505' ? 'That username is taken.'
