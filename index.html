@@ -1196,6 +1196,26 @@ a.chat-item { text-decoration: none; }
   scroll-snap-align: start; scroll-snap-stop: always; }
 @media (min-width: 700px) { .feed-card { border-radius: 16px; height: calc(100cqh - 16px); margin: 8px auto; } }
 .feed-media { position: absolute; inset: 0; background: #000; cursor: pointer; }
+/* several photos in one post: swipe sideways */
+.feed-slides { position: absolute; inset: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; touch-action: pan-x pan-y; scrollbar-width: none; -webkit-overflow-scrolling: touch; outline: none; }
+.feed-slides::-webkit-scrollbar { display: none; }
+.feed-slide { position: relative; flex: 0 0 100%; min-width: 0; scroll-snap-align: center; scroll-snap-stop: always; }
+.feed-dots { position: absolute; top: 66px; left: 50%; transform: translateX(-50%); display: flex; gap: 5px; padding: 5px 8px; border-radius: 999px; background: rgba(0,0,0,.4); pointer-events: none; z-index: 3; }
+.feed-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.45); transition: background .15s, transform .15s; }
+.feed-dots i.on { background: #fff; transform: scale(1.25); }
+.feed-count { position: absolute; top: 62px; right: 12px; padding: 3px 9px; border-radius: 999px; background: rgba(0,0,0,.5); color: #fff; font-size: 12px; font-weight: 700; pointer-events: none; z-index: 3; }
+.feed-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(0,0,0,.5); color: #fff; font-size: 26px; line-height: 1; display: none; place-items: center; z-index: 3; padding: 0 0 3px; }
+.feed-arrow.prev { left: 8px; } .feed-arrow.next { right: 8px; }
+.feed-arrow:hover { background: rgba(0,0,0,.75); }
+@media (hover: hover) and (pointer: fine) { .feed-arrow { display: grid; } .feed-arrow[hidden] { display: none; } }
+.feed-tile .tile-multi { position: absolute; top: 7px; right: 7px; padding: 2px 7px; border-radius: 999px; background: rgba(0,0,0,.6); color: #fff; font-size: 11px; font-weight: 800; }
+.feed-multi { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px; padding: 8px; width: 100%; box-sizing: border-box; max-height: 340px; overflow-y: auto; }
+.fm-item { position: relative; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: #111; }
+.fm-item img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; display: block; }
+.fm-n { position: absolute; left: 4px; bottom: 4px; min-width: 18px; padding: 1px 5px; border-radius: 999px; background: rgba(0,0,0,.6); color: #fff; font-size: 11px; font-weight: 700; text-align: center; }
+.fm-x { position: absolute; top: 4px; right: 4px; width: 24px; height: 24px; border: 0; border-radius: 50%; background: rgba(0,0,0,.65); color: #fff; font-size: 12px; line-height: 1; }
+.fm-x:hover { background: #e5484d; }
+.feed-addmore { align-self: flex-start; }
 .feed-media img, .feed-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
 .feed-media .feed-load { position: absolute; inset: 0; display: grid; place-items: center; color: #9aa0ad; font-size: 13px; pointer-events: none; }
 .feed-shade { position: absolute; left: 0; right: 0; bottom: 0; height: 42%; pointer-events: none; background: linear-gradient(to top, rgba(0,0,0,.78), rgba(0,0,0,0)); }
@@ -2491,7 +2511,7 @@ html[data-theme="rain"] .chat-header { border-bottom: 1px solid rgb(150 200 245 
         <div class="brand brand-sm">
           <span class="logo-img logo-sm" role="img" aria-label="ChatWorld 2"></span>
           <h1 class="sr-only">ChatWorld</h1>
-          <span class="made-wrap"><span class="made-by">Made By Isaac</span><span class="made-sub">ChatWorld - Where it started before ChatPals</span></span>
+          <span class="made-wrap"><span class="made-sub">ChatWorld - Where it started before ChatPals</span></span>
         </div>
         <button id="sidebar-close" class="icon-btn only-mobile" type="button" aria-label="Close menu">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -2582,9 +2602,9 @@ html[data-theme="rain"] .chat-header { border-bottom: 1px solid rgb(150 200 245 
         <button id="feed-back" class="feed-back" type="button" aria-label="Back" title="Back" hidden>←</button>
         <button id="feed-newpill" class="feed-newpill" type="button" hidden></button>
         <div id="feed-tagbar" class="feed-tagbar" hidden><span></span><button type="button" aria-label="Show everything again" title="Show everything again">✕</button></div>
-        <div class="feed-drag">Drop a video or photo to share it</div>
+        <div class="feed-drag">Drop photos (up to 10) or a video to share</div>
         <div id="feed-top"></div>
-        <input id="feed-file" type="file" hidden
+        <input id="feed-file" type="file" multiple hidden
           accept="image/jpeg,image/png,image/gif,image/webp,image/avif,image/bmp,image/heic,image/heif,video/mp4,video/quicktime,video/webm,video/x-msvideo,video/x-matroska,video/3gpp,video/3gpp2,.jpg,.jpeg,.png,.gif,.webp,.avif,.bmp,.heic,.heif,.mp4,.mov,.webm,.avi,.mkv,.3gp,.3g2" />
       </div>
 
@@ -5428,6 +5448,7 @@ function renderShop() {
 //  FEED  (public scrolling feed of videos and images; everyone can browse and post)
 // =====================================================================
 const FEED_PAGE = 6;
+const FEED_MAX_IMAGES = 10;                 // photos in one post
 const FEED_VIDEO_MAX = 50 * 1024 * 1024;    // 50 MB
 const FEED_IMAGE_MAX = 10 * 1024 * 1024;    // 10 MB
 const FEED_IMAGE_TYPES = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', gif: 'image/gif', webp: 'image/webp', avif: 'image/avif', bmp: 'image/bmp', heic: 'image/heic', heif: 'image/heif' };
@@ -5452,7 +5473,7 @@ function feedErrorText(error) {
   if (/schema cache|does not exist|could not find|bucket not found/i.test(msg) || status === 404)
     return 'The Feed needs a one-time database update. Run supabase-feed.sql in your Supabase project (see README.md).';
   if (/row-level security|unauthorized|violates|not allowed/i.test(msg) || status === 403)
-    return 'Upload blocked. You can upload 6 files every 10 minutes (40 a day). Wait a little and try again.';
+    return 'Upload blocked. You can upload a lot of files, but not unlimited (30 every 10 minutes, 120 a day). Wait a little and try again.';
   if (/exceed|too large|maximum allowed size/i.test(msg) || status === 413) return 'That file is too big to upload (videos up to 50 MB, photos up to 10 MB).';
   if (/mime type|not supported/i.test(msg)) return 'Supabase did not accept that file type. Try converting it to MP4 or JPG.';
   if (/slow down|did not finish|too long|already gone|only delete|invalid file|sign in/i.test(msg)) return msg;
@@ -5513,7 +5534,7 @@ function buildFeedTop() {
   const top = $('#feed-top');
   const ui = {};
   ui.err = el('div', { class: 'feed-err', attrs: { role: 'alert' } }); ui.err.hidden = true;
-  ui.pick = el('button', { class: 'btn btn-primary', text: '+ Upload', attrs: { type: 'button' }, on: { click: () => $('#feed-file').click() } });
+  ui.pick = el('button', { class: 'btn btn-primary', text: '+ Upload', attrs: { type: 'button' }, on: { click: () => { feed.addMode = false; $('#feed-file').click(); } } });
   const ico = el('span', { class: 'fu-ico' });
   ico.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>';
   ui.pick.textContent = '+ Upload';
@@ -5523,7 +5544,7 @@ function buildFeedTop() {
   const pageEl = $('#feed-page');
   ['dragenter', 'dragover'].forEach((ev) => pageEl.addEventListener(ev, (e) => { e.preventDefault(); pageEl.classList.add('drag'); }));
   ['dragleave', 'drop'].forEach((ev) => pageEl.addEventListener(ev, (e) => { e.preventDefault(); pageEl.classList.remove('drag'); }));
-  pageEl.addEventListener('drop', (e) => { const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) feedFileChosen(f); });
+  pageEl.addEventListener('drop', (e) => { const fl = e.dataTransfer && e.dataTransfer.files ? [...e.dataTransfer.files] : []; feedFilesPicked(fl, false); });
 
   ui.preview = el('div', { class: 'feed-preview' });
   ui.meta = el('div', { class: 'feed-meta' });
@@ -5533,11 +5554,12 @@ function buildFeedTop() {
   ui.perr = el('div', { class: 'feed-err', attrs: { role: 'alert' } }); ui.perr.hidden = true;
   ui.cancel = el('button', { class: 'btn btn-ghost', text: 'Cancel', attrs: { type: 'button' }, on: { click: cancelFeedUpload } });
   ui.post = el('button', { class: 'btn btn-primary', text: 'Post', attrs: { type: 'button' }, on: { click: postToFeed } });
-  ui.panel = el('div', { class: 'feed-post' }, el('div', { class: 'fp-box' }, el('strong', { text: 'Share to the Feed' }), ui.preview, ui.meta, ui.note, ui.caption, ui.progress, ui.perr, el('div', { class: 'feed-actions' }, ui.cancel, ui.post)));
+  ui.more = el('button', { class: 'btn btn-ghost feed-addmore', text: '+ Add more photos', attrs: { type: 'button' }, on: { click: () => { feed.addMode = true; $('#feed-file').click(); } } }); ui.more.hidden = true;
+  ui.panel = el('div', { class: 'feed-post' }, el('div', { class: 'fp-box' }, el('strong', { text: 'Share to the Feed' }), ui.preview, ui.more, ui.meta, ui.note, ui.caption, ui.progress, ui.perr, el('div', { class: 'feed-actions' }, ui.cancel, ui.post)));
   ui.panel.hidden = true;
   top.replaceChildren(ui.idle, ui.panel);
   feed.ui = ui; feed.built = true;
-  $('#feed-file').addEventListener('change', (e) => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (f) feedFileChosen(f); });
+  $('#feed-file').addEventListener('change', (e) => { const fl = e.target.files ? [...e.target.files] : []; e.target.value = ''; const add = feed.addMode; feed.addMode = false; feedFilesPicked(fl, add); });
   $('#feed-newpill').addEventListener('click', showPendingFeed);
 }
 
@@ -5556,8 +5578,10 @@ async function feedFileChosen(file) {
   try { check = await feedCompat(file, info); }
   catch (e) { feedShowError(e.message); feed.ui.pick.disabled = false; feed.ui.pick.textContent = '+ Upload'; return; }
   feed.ui.pick.disabled = false; feed.ui.pick.textContent = '+ Upload';
+  feedClearMulti();
   feed.file = Object.assign({ file }, info, check);
   const ui = feed.ui;
+  ui.more.hidden = info.kind !== 'image';
   if (feed.previewUrl) URL.revokeObjectURL(feed.previewUrl);
   feed.previewUrl = check.url;
   const media = info.kind === 'image'
@@ -5576,11 +5600,110 @@ async function feedFileChosen(file) {
   ui.idle.hidden = true; ui.panel.hidden = false;
 }
 
+// ----- several photos in one post -----
+function feedClearMulti() { if (feed.multi) feed.multi.forEach((m) => { try { URL.revokeObjectURL(m.url); } catch (e) { /* ignore */ } }); feed.multi = null; }
+function feedSay(msg) { if (feed.ui.panel.hidden) feedShowError(msg); else { feed.ui.perr.textContent = msg; feed.ui.perr.hidden = !msg; } }
+
+/** What the person picked or dropped: one file goes the normal way, several photos make a swipe post. */
+async function feedFilesPicked(files, adding) {
+  if (feed.busy || !files.length) return;
+  if (files.length === 1 && !adding && !feed.multi) { feedFileChosen(files[0]); return; }
+  feedAddImages(files);
+}
+
+async function feedAddImages(files) {
+  if (feed.busy) return;
+  feedSay('');
+  if (feed.file && feed.file.kind === 'video') { feedSay('A video cannot be mixed with photos. Post the video on its own.'); return; }
+  const cur = feed.multi ? feed.multi.slice() : (feed.file && feed.file.kind === 'image' ? [feed.file] : []);
+  const problems = [];
+  const btn = feed.ui.pick; btn.disabled = true; btn.textContent = 'Checking…';
+  for (const file of files) {
+    if (cur.length >= FEED_MAX_IMAGES) { problems.push('Only ' + FEED_MAX_IMAGES + ' photos fit in one post.'); break; }
+    const info = feedKindOf(file);
+    if (!info) { problems.push(file.name + ': file type not supported.'); continue; }
+    if (info.kind !== 'image') { problems.push(file.name + ': videos cannot be posted together with photos.'); continue; }
+    if (!file.size) { problems.push(file.name + ' is empty.'); continue; }
+    if (file.size > FEED_IMAGE_MAX) { problems.push(file.name + ' is ' + formatSize(file.size) + ' (photos can be up to 10 MB).'); continue; }
+    try { const check = await feedCompat(file, info); cur.push(Object.assign({ file }, info, check)); }
+    catch (e) { problems.push(file.name + ': ' + e.message); }
+  }
+  btn.disabled = false; btn.textContent = '+ Upload';
+  if (!cur.length) { feedSay(problems.join(' ')); return; }
+  if (feed.file) feed.previewUrl = '';           // its preview address now lives in the list
+  feed.file = null; feed.multi = cur;
+  feedShowMulti();
+  if (problems.length) feedSay(problems.slice(0, 3).join(' ') + (problems.length > 3 ? ' (and ' + (problems.length - 3) + ' more)' : ''));
+}
+
+function feedShowMulti() {
+  const ui = feed.ui, list = feed.multi || [];
+  if (!list.length) { resetFeedUpload(); return; }
+  const grid = el('div', { class: 'feed-multi' });
+  list.forEach((m, i) => {
+    const rm = el('button', { class: 'fm-x', text: '✕', attrs: { type: 'button', 'aria-label': 'Remove photo ' + (i + 1), title: 'Remove' }, on: { click: () => {
+      if (feed.busy) return;
+      const gone = feed.multi.splice(i, 1)[0]; try { URL.revokeObjectURL(gone.url); } catch (e) { /* ignore */ }
+      feedShowMulti();
+    } } });
+    grid.append(el('div', { class: 'fm-item' }, el('img', { attrs: { src: m.url, alt: 'Photo ' + (i + 1) } }), el('span', { class: 'fm-n', text: String(i + 1) }), rm));
+  });
+  ui.preview.replaceChildren(grid);
+  const total = list.reduce((a, m) => a + m.file.size, 0);
+  ui.meta.textContent = list.length === 1 ? '1 photo · ' + formatSize(total) : list.length + ' photos · ' + formatSize(total) + ' · people swipe left and right to see them';
+  const risky = list.some((m) => FEED_RISKY.includes(m.ext));
+  ui.note.textContent = risky ? 'Some of these are HEIC photos. They only show on Apple devices. JPG and PNG work everywhere.' : '';
+  ui.note.hidden = !risky;
+  ui.more.hidden = list.length >= FEED_MAX_IMAGES;
+  ui.caption.value = ui.panel.hidden ? '' : ui.caption.value;
+  ui.progress.hidden = true; ui.bar.style.width = '0';
+  ui.post.disabled = false; ui.post.textContent = 'Post'; ui.cancel.textContent = 'Cancel';
+  ui.idle.hidden = true; ui.panel.hidden = false;
+}
+
+async function feedPostMulti() {
+  const list = feed.multi, ui = feed.ui;
+  feed.busy = true;
+  ui.post.disabled = true; ui.more.disabled = true; ui.post.textContent = 'Uploading…'; ui.cancel.textContent = 'Stop';
+  ui.perr.hidden = true; ui.progress.hidden = false; ui.bar.style.width = '0';
+  const paths = [];
+  const cleanup = () => { if (paths.length) db.storage.from('chat-feed').remove(paths.slice()).catch(() => {}); };
+  try {
+    for (let i = 0; i < list.length; i++) {
+      const path = state.user.id + '/' + randomVideoName(list[i].ext);
+      ui.post.textContent = 'Uploading ' + (i + 1) + ' of ' + list.length + '…';
+      await feedUpload(path, list[i].file, list[i].mime, (p) => { ui.bar.style.width = Math.round((i + p) / list.length * 100) + '%'; }, feed.holder);
+      paths.push(path);
+    }
+  } catch (e) {
+    feed.busy = false; ui.more.disabled = false; cleanup();
+    if (e.cancelled) { resetFeedUpload(); return; }
+    ui.post.disabled = false; ui.post.textContent = 'Try again'; ui.cancel.textContent = 'Cancel';
+    ui.progress.hidden = true; ui.perr.textContent = feedErrorText(e); ui.perr.hidden = false;
+    return;
+  }
+  ui.post.textContent = 'Posting…'; ui.cancel.disabled = true;
+  const imgs = list.map((m, i) => ({ path: paths[i], mime: m.mime, w: m.w, h: m.h }));
+  const { data, error } = await db.rpc('chat_feed_post_multi', { p_images: imgs, p_caption: ui.caption.value.trim() });
+  ui.cancel.disabled = false;
+  if (error) {
+    feed.busy = false; ui.more.disabled = false; cleanup();
+    ui.post.disabled = false; ui.post.textContent = 'Try again'; ui.cancel.textContent = 'Cancel';
+    ui.progress.hidden = true;
+    ui.perr.textContent = /chat_feed_post_multi|schema cache|could not find|does not exist/i.test(error.message || '')
+      ? 'Posting several photos needs one more database step. Run supabase-feed-multi.sql in Supabase (see README, Part 99).' : feedErrorText(error);
+    ui.perr.hidden = false;
+    return;
+  }
+  resetFeedUpload();
+  feedPosted(data);
+}
+
 function resetFeedUpload() {
   if (!feed.built) return;
   if (feed.previewUrl) URL.revokeObjectURL(feed.previewUrl);
-  feed.previewUrl = ''; feed.file = null; feed.busy = false; feed.holder = {};
-  feed.ui.preview.replaceChildren();
+  feed.previewUrl = ''; feed.file = null; feed.busy = false; feed.holder = {}; feedClearMulti();
+  feed.ui.preview.replaceChildren(); feed.ui.more.hidden = true; feed.ui.more.disabled = false;
   feed.ui.panel.hidden = true; feed.ui.idle.hidden = false;
 }
 
@@ -5616,6 +5739,8 @@ async function feedUpload(path, file, mime, onProgress, holder) {
 }
 
 async function postToFeed() {
+  if (feed.multi && feed.multi.length >= 2 && !feed.busy) { feedPostMulti(); return; }
+  if (feed.multi && feed.multi.length === 1) { feed.file = feed.multi[0]; feed.multi = null; }
   const f = feed.file, ui = feed.ui;
   if (!f || feed.busy) return;
   feed.busy = true;
@@ -5642,6 +5767,10 @@ async function postToFeed() {
     return;
   }
   resetFeedUpload();
+  feedPosted(data);
+}
+
+function feedPosted(data) {
   toast('Posted to the Feed!', 'success');
   const tagOk = !feed.tag || new RegExp('(^|[^\\p{L}\\p{N}_])#' + feed.tag + '($|[^\\p{L}\\p{N}_])', 'iu').test(data.caption || '');
   if (state.chat.type !== 'feed') return;
@@ -5699,7 +5828,50 @@ function feedFailBox(media, x, reason, retry) {
   media.replaceChildren(box);
 }
 
+/** A post with several photos: swipe (or use the arrows / arrow keys) to see the next one. */
+function feedCarousel(x) {
+  const photos = [{ path: x.path }].concat(x.extra);
+  const n = photos.length;
+  const media = el('div', { class: 'feed-media feed-multi-media' });
+  const track = el('div', { class: 'feed-slides', attrs: { tabindex: '0', role: 'group', 'aria-roledescription': 'carousel', 'aria-label': 'Photos in this post. Swipe left or right.' } });
+  photos.forEach((ph, i) => {
+    const slide = el('div', { class: 'feed-slide' });
+    const build = () => {
+      const ext = (ph.path.split('.').pop() || '').toLowerCase();
+      slide.replaceChildren(el('div', { class: 'feed-load', text: 'Loading…' }));
+      const img = el('img', { attrs: { alt: (x.caption || 'Photo') + ' (' + (i + 1) + ' of ' + n + ')', decoding: 'async', draggable: 'false', loading: i < 2 ? 'eager' : 'lazy' } });
+      img.onload = () => { const l = slide.querySelector('.feed-load'); if (l) l.remove(); };
+      img.onerror = () => feedFailBox(slide, { kind: 'image', path: ph.path }, /^(heic|heif)$/.test(ext) ? 'HEIC photos only show on Apple devices.' : 'This photo is damaged, was deleted, or is in a format your browser cannot show.', build);
+      img.src = feedUrl(ph.path);
+      slide.append(img);
+    };
+    build();
+    track.append(slide);
+  });
+  const dots = el('div', { class: 'feed-dots', attrs: { 'aria-hidden': 'true' } });
+  photos.forEach(() => dots.append(el('i')));
+  const count = el('div', { class: 'feed-count', attrs: { 'aria-live': 'polite' } });
+  const prev = el('button', { class: 'feed-arrow prev', text: '‹', attrs: { type: 'button', 'aria-label': 'Previous photo' } });
+  const next = el('button', { class: 'feed-arrow next', text: '›', attrs: { type: 'button', 'aria-label': 'Next photo' } });
+  let cur = 0;
+  const paint = () => {
+    cur = Math.max(0, Math.min(n - 1, Math.round(track.scrollLeft / Math.max(1, track.clientWidth))));
+    [...dots.children].forEach((d, i) => d.classList.toggle('on', i === cur));
+    count.textContent = (cur + 1) + ' / ' + n;
+    prev.hidden = cur === 0; next.hidden = cur === n - 1;
+  };
+  const go = (i) => track.scrollTo({ left: Math.max(0, Math.min(n - 1, i)) * track.clientWidth, behavior: 'smooth' });
+  prev.addEventListener('click', (e) => { e.stopPropagation(); go(cur - 1); });
+  next.addEventListener('click', (e) => { e.stopPropagation(); go(cur + 1); });
+  track.addEventListener('scroll', () => { window.cancelAnimationFrame(track._raf); track._raf = window.requestAnimationFrame(paint); }, { passive: true });
+  track.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); e.stopPropagation(); go(cur + (e.key === 'ArrowRight' ? 1 : -1)); } });
+  media.append(track, count, dots, prev, next);
+  paint();
+  return media;
+}
+
 function feedMedia(x) {
+  if (x.kind === 'image' && Array.isArray(x.extra) && x.extra.length) return feedCarousel(x);
   const ext = (x.path.split('.').pop() || '').toLowerCase();
   const E = ext.toUpperCase();
   const media = el('div', { class: 'feed-media' });
@@ -5894,7 +6066,7 @@ async function deleteFeedPost(id) {
   if (!x || !window.confirm('Delete this post for everyone?')) return;
   const { data, error } = await db.rpc('chat_feed_delete', { p_id: id });
   if (error) { toast(feedErrorText(error), 'error'); return; }
-  if (data) db.storage.from('chat-feed').remove([data]).catch(() => {});
+  if (data) db.storage.from('chat-feed').remove([data].concat(Array.isArray(x.extra) ? x.extra.map((e) => e.path) : [])).catch(() => {});
   feed.items = feed.items.filter((y) => y.id !== id);
   const card = document.querySelector('.feed-card[data-id="' + id + '"]');
   if (card) card.remove();
@@ -6816,6 +6988,7 @@ function feedTile(x, onOpen, label, pill) {
     pl.innerHTML = '<svg viewBox="0 0 24 24" width="12" height="12" fill="#fff"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
     tile.append(pl);
   }
+  if (x.kind === 'image' && Array.isArray(x.extra) && x.extra.length) tile.append(el('span', { class: 'tile-multi', text: '▣ ' + (x.extra.length + 1), attrs: { title: (x.extra.length + 1) + ' photos' } }));
   const fresh = Date.now() - new Date(x.created_at).getTime() < 864e5;
   const text = pill || (fresh ? 'NEW' : '');
   if (text) tile.append(el('span', { class: 'tile-pill' + (pill ? ' likes' : ''), text }));
