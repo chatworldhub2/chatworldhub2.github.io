@@ -1502,6 +1502,137 @@ a.chat-item { text-decoration: none; }
 .polls-empty .big { font-size: 40px; display: block; margin-bottom: 8px; }
 .polls-empty strong { display: block; color: var(--text); margin-bottom: 4px; }
 
+/* ---------- Servers ---------- */
+.media-add-row { display: none; flex: 1 1 auto; gap: 8px; min-width: 0; }
+.media-add { flex: 1 1 0; min-width: 0; min-height: 44px; border: 0; border-radius: 14px; background: rgb(var(--accent-rgb) / .16); color: var(--text); font-weight: 800; font-size: 15px; cursor: pointer; }
+.media-add:hover { background: rgb(var(--accent-rgb) / .28); }
+.composer.media-only .media-add-row { display: flex; }
+.composer.media-only #message-input, .composer.media-only #emoji-btn, .composer.media-only #more-btn, .composer.media-only .composer-meta,
+.composer.media-only .more-item[data-act="voice"], .composer.media-only .more-item[data-act="gif"] { display: none !important; }
+.chan-kind { width: auto !important; flex: none !important; }
+.sl-actions { display: flex; gap: 6px; align-items: center; }
+.section-label.with-action > span.sl-actions { flex: none; }
+.mini-btn.mini-text { width: auto; padding: 0 9px; font-size: 12px; font-weight: 800; }
+.server-row { display: flex; align-items: center; gap: 4px; padding-right: 6px; }
+.server-row .chat-item { flex: 1 1 auto; min-width: 0; }
+.server-gear { flex: none; font-size: 13px; opacity: .75; }
+.server-gear:hover { opacity: 1; }
+.server-item .caret { margin-left: auto; color: var(--muted); font-size: 12px; }
+.server-item .badge + .caret { margin-left: 6px; }
+.server-icon { width: 36px; height: 36px; flex: none; border-radius: 12px; display: inline-grid; place-items: center; overflow: hidden; color: #fff; }
+.server-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.server-icon .server-emoji { font-size: 19px; line-height: 1; }
+.server-icon.xl { width: 84px; height: 84px; border-radius: 26px; box-shadow: 0 6px 20px rgba(0,0,0,.35); border: 3px solid rgba(255,255,255,.85); }
+.server-icon.xl .server-emoji { font-size: 42px; }
+.chat-item.chan-item { padding-left: 26px; min-height: 38px; }
+.chan-hash { flex: none; width: 24px; text-align: center; font-weight: 800; font-size: 18px; color: var(--muted); }
+.chan-item .chan-hash { width: 28px; }
+.server-preview { display: grid; place-items: center; margin: 4px 0 8px; }
+.emoji-input { width: 72px !important; flex: none !important; text-align: center; font-size: 22px; }
+.emoji-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.emoji-pick { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg-3); font-size: 18px; }
+.emoji-pick:hover { background: var(--bg-4); }
+.code-input { text-align: center; font-size: 40px !important; font-weight: 800; letter-spacing: 14px; padding: 14px 8px 14px 22px !important; font-variant-numeric: tabular-nums; }
+.modal-card.server-card { max-width: 460px; padding: 0 0 22px; align-items: stretch; text-align: left; gap: 0; }
+.server-banner { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 30px 20px 20px; border-radius: 20px 20px 0 0; color: #fff; }
+.server-banner h3 { margin: 6px 0 0; font-size: 22px; text-shadow: 0 2px 10px rgba(0,0,0,.4); word-break: break-word; }
+.server-meta { margin: 0; font-size: 13px; opacity: .9; text-shadow: 0 1px 6px rgba(0,0,0,.4); }
+.server-about { margin: 2px 0 0; max-width: 340px; font-size: 14px; text-shadow: 0 1px 6px rgba(0,0,0,.45); word-break: break-word; }
+.server-card .modal-close { z-index: 3; background: rgba(0,0,0,.35); color: #fff; }
+.srv-form { padding: 16px 20px 0; gap: 18px; }
+.srv-section { display: flex; flex-direction: column; gap: 8px; }
+.srv-section > label { font-weight: 800; }
+.srv-section textarea { width: 100%; resize: vertical; }
+.banner-swatch { width: 54px !important; border-radius: 10px !important; }
+.server-code { font-size: 44px; font-weight: 800; letter-spacing: 12px; text-align: center; padding: 12px 8px 12px 20px; border-radius: 14px; background: var(--bg-0); border: 1px dashed var(--line); font-variant-numeric: tabular-nums; user-select: all; }
+.member-list.tall { max-height: 280px; }
+.member-row.wrap { flex-wrap: wrap; }
+.member-actions { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+.member-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.chan-edit { display: flex; flex-direction: column; gap: 6px; padding: 8px; border-radius: 12px; background: var(--bg-3); }
+.chan-edit-fields { display: flex; align-items: center; gap: 6px; }
+.chan-edit-fields input { flex: 1 1 0; min-width: 0; width: auto; }
+.chan-edit-btns { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.chan-edit-btns .btn { flex: none; width: auto; }
+.chan-link { display: flex; align-items: center; gap: 6px; width: 100%; padding: 8px 6px; border: 0; background: none; color: var(--text); text-align: left; border-radius: 10px; flex-wrap: wrap; }
+.chan-link:hover { background: var(--bg-3); }
+.srv-form .call-actions { display: flex; flex-direction: column; gap: 10px; }
+.chan-title-hash { flex: none; width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; font-size: 20px; color: #fff; }
+
+/* ---------- Inside a server: thin rail + server sidebar ---------- */
+.server-side { width: 252px; flex: none; display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--line); color: var(--text); }
+.server-side[hidden] { display: none; }
+.ss-banner { position: relative; flex: none; height: 132px; border: 0; padding: 0; display: flex; align-items: flex-end; background-size: cover; background-position: center; cursor: pointer; text-align: left; color: #fff; }
+.ss-banner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,.7)); }
+.ss-title { position: relative; z-index: 1; display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 14px; }
+.ss-title .server-icon { width: 34px; height: 34px; border-radius: 11px; box-shadow: 0 2px 8px rgba(0,0,0,.5); border: 2px solid rgba(255,255,255,.85); }
+.ss-title .server-emoji { font-size: 17px; }
+.ss-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 800; font-size: 17px; text-shadow: 0 2px 8px rgba(0,0,0,.7); }
+.ss-caret { font-size: 20px; line-height: 1; opacity: .9; }
+.ss-welcome { padding: 10px 14px; font-size: 13px; line-height: 1.4; color: var(--muted); border-bottom: 1px solid var(--line); word-break: break-word; max-height: 110px; overflow-y: auto; }
+.ss-list { flex: 1; overflow-y: auto; padding: 8px 8px 10px; min-height: 0; }
+.ss-label { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 8px 8px 6px; }
+.ss-chan { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 40px; padding: 7px 10px; border: 0; border-radius: 10px; background: none; color: var(--muted); text-align: left; font-weight: 600; cursor: pointer; }
+.ss-chan:hover { background: rgba(255,255,255,.07); color: #fff; }
+.ss-chan.active { background: color-mix(in srgb, var(--srv) 30%, transparent); color: #fff; box-shadow: inset 3px 0 0 var(--srv); }
+.ss-chan.unread { color: #fff; }
+.ss-cname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ss-foot { flex: none; display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--line); background: rgba(0,0,0,.18); }
+.ss-btn { flex: 1; min-width: 0; min-height: 40px; border: 0; border-radius: 10px; background: rgba(255,255,255,.08); color: var(--text); font-weight: 700; font-size: 13px; cursor: pointer; }
+.ss-btn:hover { background: rgba(255,255,255,.15); }
+.server-banner.has-img::before { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,.38); border-radius: inherit; }
+.server-banner > * { position: relative; }
+.banner-pick { display: flex; gap: 8px; flex-wrap: wrap; }
+.side-swatch { width: 34px !important; border-radius: 10px !important; border: 2px solid rgba(255,255,255,.18) !important; }
+.side-swatch.auto { font-size: 11px; font-weight: 800; color: var(--text); background: var(--bg-3); width: 52px !important; }
+.owners-note { display: none; margin: 8px 12px 12px; padding: 14px; text-align: center; border-radius: 16px; background: rgb(var(--accent-rgb) / .12); color: var(--muted); font-weight: 700; }
+.composer.owners-locked .owners-note { display: block; }
+.composer.owners-locked .composer-box, .composer.owners-locked .composer-meta, .composer.owners-locked #reply-bar { display: none !important; }
+
+/* Server theme (set by the owner) */
+.app.sv-wall .main { background: var(--sv-wall); }
+.app.sv-font .main, .app.sv-font .server-side { font-family: var(--sv-font); }
+.app.sv-font .main textarea, .app.sv-font .main input { font-family: inherit; }
+.app.sv-mine .msg.mine .msg-bubble { background: var(--sv-mine); }
+.app.sv-other .msg:not(.mine) .msg-bubble { background: var(--sv-other); }
+.color-input { width: 34px; height: 34px; padding: 0; border: 2px solid rgba(255,255,255,.25); border-radius: 10px; background: none; cursor: pointer; }
+.theme-more { border: 1px solid var(--line); border-radius: 14px; padding: 4px 12px 12px; background: rgba(255,255,255,.03); }
+.theme-more > summary { cursor: pointer; font-weight: 800; padding: 10px 0; min-height: 44px; display: flex; align-items: center; }
+.theme-more .srv-sub { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.theme-more .srv-sub > label { font-weight: 700; font-size: 13px; color: var(--muted); }
+.preset-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.preset-btn { flex: 1 1 96px; min-height: 44px; border: 2px solid rgba(255,255,255,.2); border-radius: 12px; color: #fff; font-weight: 800; cursor: pointer; text-shadow: 0 1px 4px rgba(0,0,0,.7); }
+.preset-btn:hover { border-color: #fff; }
+.role-inputs { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.role-inputs label { font-size: 12px; font-weight: 700; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+.chan-icon-input { flex: none !important; width: 52px !important; text-align: center; padding-left: 4px !important; padding-right: 4px !important; }
+/* The big ChatWorld sidebar folds into a thin rail of logos while you are in a server */
+.app.server-mode .sidebar { width: 76px; }
+.app.server-mode .made-wrap, .app.server-mode #sidebar-close, .app.server-mode .search-wrap, .app.server-mode .ads-wrap,
+.app.server-mode .grind-bar, .app.server-mode .me-text, .app.server-mode #settings-btn, .app.server-mode .empty-note,
+.app.server-mode .section-label .mini-btn, .app.server-mode .chat-item .ext, .app.server-mode .sl-actions, .app.server-mode .chat-item .name, .app.server-mode .chat-item .ci-text, .app.server-mode .chat-item .caret,
+.app.server-mode .chat-item .ci-time, .app.server-mode .server-gear { display: none !important; }
+.app.server-mode .sidebar-head { padding: 12px 0 6px; justify-content: center; }
+.app.server-mode .brand { justify-content: center; }
+.app.server-mode .logo-sm { height: 38px; }
+.app.server-mode .user-list { padding: 4px 0 10px; scrollbar-width: none; }
+.app.server-mode .user-list::-webkit-scrollbar { display: none; }
+.app.server-mode .section-label::before { display: none !important; }
+.app.server-mode .section-label { font-size: 0; padding: 0; height: 1px; margin: 8px 18px; background: var(--line); }
+.app.server-mode .chat-item { position: relative; justify-content: center; padding: 5px 0; margin: 3px 0; border-radius: 0; gap: 0; }
+.app.server-mode .chat-item.active { background: transparent; box-shadow: none; }
+.app.server-mode .chat-item.active::before { content: ''; position: absolute; left: 0; top: 10px; bottom: 10px; width: 4px; border-radius: 0 4px 4px 0; background: var(--mint); }
+.app.server-mode .chat-item .badge { position: absolute; top: 0; right: 12px; min-width: 16px; padding: 1px 5px; font-size: 10px; }
+.app.server-mode .server-row { padding: 0; display: block; }
+.app.server-mode .me { padding: 10px 0; justify-content: center; }
+.app.server-mode .me-info { padding: 0; justify-content: center; flex: none; }
+@media (max-width: 800px) {
+  .app.server-mode .sidebar { width: 76px; }
+  .server-side { position: fixed; z-index: 30; top: 0; bottom: 0; left: 76px; width: min(calc(86vw - 76px), 270px); transform: translateX(calc(-100% - 80px)); transition: transform .25s ease; box-shadow: 10px 0 40px rgba(0,0,0,.5); }
+  .app.sidebar-open .server-side { transform: none; }
+  .app.server-mode .main { width: 100%; }
+}
+
 /* ---------- Groups ---------- */
 .group-icon {
   width: 36px; height: 36px; flex: none; border-radius: 50%;
@@ -2555,6 +2686,9 @@ html[data-theme="rain"] .chat-header { border-bottom: 1px solid rgb(150 200 245 
       </div>
     </aside>
 
+    <!-- Server sidebar: shown instead of the big sidebar's content while you are inside a server -->
+    <aside id="server-side" class="server-side" aria-label="Server" hidden></aside>
+
     <!-- Right side: the conversation -->
     <section class="main">
       <header class="chat-header">
@@ -2619,6 +2753,7 @@ html[data-theme="rain"] .chat-header { border-bottom: 1px solid rgb(150 200 245 
 
       <form id="composer" class="composer" autocomplete="off">
         <div id="emoji-panel" class="emoji-panel" hidden></div>
+        <div id="owners-note" class="owners-note">📢 Only the owners of this server can post here.</div>
         <div id="reply-bar" class="reply-bar" hidden>
           <span class="rb-text"><strong id="reply-name"></strong><span id="reply-text"></span></span>
           <button id="reply-cancel" class="icon-btn" type="button" aria-label="Cancel reply" title="Cancel reply">✕</button>
@@ -2681,6 +2816,10 @@ html[data-theme="rain"] .chat-header { border-bottom: 1px solid rgb(150 200 245 
           <button id="emoji-btn" class="emoji-btn" type="button" aria-label="Open animated emoticons" title="Emoticons">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
           </button>
+          <div class="media-add-row" role="group" aria-label="Add pictures or videos">
+            <button id="media-add-photo" class="media-add" type="button">📷 Add pictures</button>
+            <button id="media-add-video" class="media-add" type="button">🎬 Add a video</button>
+          </div>
           <button id="more-btn" class="emoji-btn more-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="more-menu" aria-label="More options" title="More options"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
           <textarea id="message-input" rows="1" maxlength="1000" placeholder="Write a message…" aria-label="Message"></textarea>
           <button id="send-btn" class="send-btn" type="submit" aria-label="Send message">
@@ -4165,6 +4304,13 @@ function freshState() {
     groupsReady: false,    // false until the groups tables answer
     groupsError: '',
     groupsChannel: null,
+    servers: new Map(),    // server id -> server row
+    serverMembers: new Map(), // server id -> Map(user id -> member row)
+    serversReady: false,
+    serversError: '',
+    serversOpen: new Set(), // servers whose channel list is open in the sidebar
+    lastChan: new Map(),   // server id -> the channel I looked at last
+    openServer: null,      // id of the server whose window is open
     openGroupInfo: null,   // id of the group whose info window is open
     nicknames: new Map(),  // person id -> the name I gave them (only I see it)
     blocked: new Set(),    // people I have blocked
@@ -7269,7 +7415,7 @@ function chatItem({ key, avatar, name, online, badge, onClick, sub, time }) {
   const active = chatKey() === key;
   const item = el('button', {
     class: 'chat-item' + (active ? ' active' : '') + (online === false ? ' offline' : '') + (badge ? ' unread' : ''),
-    attrs: { type: 'button' },
+    attrs: { type: 'button', title: name || '' },
     on: { click: onClick },
   }, avatar,
   sub ? el('span', { class: 'ci-text' }, el('span', { class: 'ci-row' }, el('span', { class: 'name', text: name }), time ? el('span', { class: 'ci-time', text: time }) : null), el('span', { class: 'ci-sub', text: sub }))
@@ -7291,6 +7437,7 @@ function renderUsers() {
   const list = $('#user-list');
   const keepScroll = list.scrollTop;
   list.replaceChildren();
+  applyServerMode();
 
   // Global chat
   list.append(el('div', { class: 'section-label', text: 'Public' }));
@@ -7352,6 +7499,9 @@ function renderUsers() {
   list.append(chatItem({ key: 'shop', avatar: shopIcon(), name: 'Shop', onClick: () => openShop() }));
   if (state.shop && !state.shop.error) list.append(chatItem({ key: 'leaderboard', avatar: lbIcon(), name: 'Leaderboard', sub: 'Who has the most Orbs', onClick: () => openLeaderboard() }));
   if (state.gamble && state.shop && !state.shop.error) list.append(chatItem({ key: 'gamble', avatar: gambleIcon(), name: 'Gamble 🎲', sub: state.gamble.streak >= 3 ? '🔥 Hot streak: ' + state.gamble.streak + ' wins' : 'Bet Orbs, up to 100x', onClick: () => openGamble() }));
+
+  // Servers sit above Groups
+  serverSidebarSection(list, state.search.trim().toLowerCase());
 
   // Groups
   list.append(el('div', { class: 'section-label with-action' },
@@ -7939,7 +8089,7 @@ function groupIcon(id, size = '') {
   return icon;
 }
 
-const groupList = () => [...state.groups.values()].sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
+const groupList = () => [...state.groups.values()].filter((g) => !g.server_id).sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
 const memberIds = (gid) => [...(state.members.get(gid) || new Map()).keys()];
 const iAmOwner = (gid) => { const m = state.members.get(gid); return !!(m && m.get(state.user.id) && m.get(state.user.id).role === 'owner'); };
 
@@ -7952,11 +8102,15 @@ function friendlyGroupError(error) {
 }
 
 async function loadGroups() {
-  const g = await db.from('groups').select('id, name, created_by, created_at');
+  let g = await db.from('groups').select('id, name, created_by, created_at, server_id, topic, position, kind, icon');
+  if (g.error) g = await db.from('groups').select('id, name, created_by, created_at, server_id, topic, position, kind');
+  if (g.error) g = await db.from('groups').select('id, name, created_by, created_at, server_id, topic, position');   // pictures-and-videos update not run yet
+  if (g.error) g = await db.from('groups').select('id, name, created_by, created_at');    // supabase-servers.sql not run yet
   if (g.error) { state.groupsReady = false; state.groupsError = friendlyGroupError(g.error); renderUsers(); return; }
   const m = await db.from('group_members').select('group_id, user_id, role, joined_at');
   if (m.error) { state.groupsReady = false; state.groupsError = friendlyGroupError(m.error); renderUsers(); return; }
 
+  const wasChannel = state.chat.type === 'group' ? (state.groups.get(state.chat.id) || {}).server_id : null;
   state.groupsReady = true;
   state.groupsError = '';
   state.groups = new Map((g.data || []).map((row) => [row.id, row]));
@@ -7965,11 +8119,15 @@ async function loadGroups() {
     if (!state.members.has(row.group_id)) state.members.set(row.group_id, new Map());
     state.members.get(row.group_id).set(row.user_id, row);
   });
-  await ensureProfiles((m.data || []).map((row) => row.user_id));
+  const serverPeople = await loadServersData();
+  await ensureProfiles((m.data || []).map((row) => row.user_id).concat(serverPeople));
+
+  // A server I was kicked from (or that was deleted) must not stay open.
+  if (state.openServer && !state.servers.has(state.openServer)) { closeModal(); toast('That server is not available any more.'); }
 
   // If the group I am looking at is gone (I left, was removed, or it was deleted), go back to Global Chat.
   if (state.chat.type === 'group' && !state.groups.has(state.chat.id)) {
-    toast('You are no longer in that group.');
+    toast(wasChannel ? (state.servers.has(wasChannel) ? 'That channel was deleted.' : 'You are no longer in that server.') : 'You are no longer in that group.');
     closeModal();
     openChat('global');
     return;
@@ -7991,6 +8149,8 @@ function subscribeGroupsRealtime() {
   channel
     .on('postgres_changes', { event: '*', schema: 'public', table: 'groups' }, scheduleGroupsRefresh)
     .on('postgres_changes', { event: '*', schema: 'public', table: 'group_members' }, scheduleGroupsRefresh)
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'servers' }, scheduleGroupsRefresh)
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'server_members' }, scheduleGroupsRefresh)
     .subscribe();
   state.groupsChannel = channel;
 }
@@ -8147,6 +8307,701 @@ function openGroupInfo(gid) {
       el('label', { text: 'Members' }), el('div', { class: 'member-list' }, rows),
       el('label', { text: 'Add people' }), picker.node, addBtn, err, actions));
   $('#modal').hidden = false;
+}
+
+// =====================================================================
+//  SERVERS  (like Discord: channels, a look you can change, and a 4-digit join code)
+//  Every channel is a group row in the database, so messages, photos, GIFs and voice all just work.
+// =====================================================================
+const SERVER_COLORS = ['#7c5cff', '#5865f2', '#0ea5e9', '#14b8a6', '#22c55e', '#eab308', '#f97316', '#ef4444', '#ec4899', '#a855f7'];
+const SERVER_BANNERS = [['#7c5cff', '#ff5fa2'], ['#0ea5e9', '#22c55e'], ['#f97316', '#ef4444'], ['#14b8a6', '#3b82f6'], ['#eab308', '#f97316'], ['#111827', '#4b5563'], ['#ec4899', '#8b5cf6'], ['#22c55e', '#065f46']];
+const SERVER_EMOJIS = ['🌟', '🎮', '🚀', '🎵', '🐉', '⚽', '🎨', '📚', '🍕', '🔥', '👾', '🌈'];
+
+function serverError(error) {
+  const msg = (error && error.message) || '';
+  if (/relation .*server|function .*server|schema cache|could not find the function|column .*server_id|PGRST20[24]/i.test(msg)) {
+    return 'Servers need a one-time database update. Run supabase-servers.sql in Supabase (see README.md).';
+  }
+  if (/bucket|storage|row-level security|not found/i.test(msg) && /icon|upload|storage|bucket/i.test(msg)) return 'The picture could not be uploaded. Make sure supabase-servers.sql was run.';
+  return msg || 'Something went wrong. Please try again.';
+}
+
+const serverList = () => [...state.servers.values()].sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
+const serverChannels = (sid) => [...state.groups.values()].filter((g) => g.server_id === sid)
+  .sort((a, b) => ((a.position || 0) - (b.position || 0)) || a.name.localeCompare(b.name));
+const serverRoleOf = (sid) => { const m = state.serverMembers.get(sid); const row = m && m.get(state.user.id); return row ? row.role : null; };
+const iAmServerAdmin = (sid) => { const r = serverRoleOf(sid); return r === 'owner' || r === 'admin'; };
+const serverOfGroup = (gid) => { const g = state.groups.get(gid); return g && g.server_id ? state.servers.get(g.server_id) || null : null; };
+const isChannel = (gid) => !!(state.groups.get(gid) || {}).server_id;
+const isMediaChannel = (gid) => !!gid && (state.groups.get(gid) || {}).kind === 'media';
+const inMediaChannel = () => state.chat.type === 'group' && isMediaChannel(state.chat.id);
+const chanMark = (c) => c.icon || (c.kind === 'media' ? '🖼' : c.kind === 'owners' ? '📢' : '#');
+const isOwnersChannel = (gid) => !!gid && (state.groups.get(gid) || {}).kind === 'owners';
+/** The server owner and the co-owners they picked can post in an owners-only channel. */
+const canPostOwners = (gid) => { const m = state.serverMembers.get((state.groups.get(gid) || {}).server_id); const r = m && m.get(state.user.id); return !!r && (r.role === 'owner' || !!r.is_poster); };
+const currentServerId = () => (state.chat.type === 'group' ? (state.groups.get(state.chat.id) || {}).server_id || null : null);
+const capHint = () => (inMediaChannel() ? 'Press send to post it.' : 'Add a caption if you like, then send.');
+const serverIconUrl = (path) => db.storage.from('server-icons').getPublicUrl(path).data.publicUrl;
+
+/** The server picture: an uploaded photo, or an emoji on the accent colour. */
+function serverIcon(s, size = '') {
+  const icon = el('span', { class: 'server-icon ' + size, style: { background: safeColor(s.color) }, attrs: { 'aria-hidden': 'true' } });
+  const shape = (s.theme || {}).shape; if (shape === 'round') icon.style.borderRadius = '50%'; else if (shape === 'square') icon.style.borderRadius = '8%';
+  const url = s._previewUrl !== undefined ? s._previewUrl : (s.icon_path ? serverIconUrl(s.icon_path) : null);
+  if (url) icon.append(el('img', { attrs: { src: url, alt: '', loading: 'lazy' } }));
+  else icon.append(el('span', { class: 'server-emoji', text: s.icon_emoji || '🌟' }));
+  return icon;
+}
+const bannerStyle = (from, to) => 'linear-gradient(135deg,' + safeColor(from) + ',' + safeColor(to) + ')';
+
+/** Loads my servers and their members, and fills state.members for every channel (so the rest of the app treats a channel like a group). */
+async function loadServersData() {
+  const cols = 'id, name, description, icon_emoji, icon_path, color, banner_from, banner_to, owner_id, created_at';
+  let s = await db.from('servers').select(cols + ', banner_path, sidebar_color, welcome, theme');
+  if (s.error) s = await db.from('servers').select(cols + ', banner_path, sidebar_color, welcome');   // theme update not run yet
+  if (s.error) s = await db.from('servers').select(cols);                  // sidebar-look update not run yet
+  let sm = s.error ? s : await db.from('server_members').select('server_id, user_id, role, joined_at, is_poster');
+  if (sm.error && !s.error) sm = await db.from('server_members').select('server_id, user_id, role, joined_at');
+  if (s.error || sm.error) {
+    state.serversReady = false; state.serversError = serverError(s.error || sm.error);
+    state.servers = new Map(); state.serverMembers = new Map();
+    return [];
+  }
+  state.serversReady = true; state.serversError = '';
+  state.servers = new Map((s.data || []).map((row) => [row.id, row]));
+  state.serverMembers = new Map();
+  (sm.data || []).forEach((row) => {
+    if (!state.serverMembers.has(row.server_id)) state.serverMembers.set(row.server_id, new Map());
+    state.serverMembers.get(row.server_id).set(row.user_id, row);
+  });
+  state.groups.forEach((g) => {
+    if (!g.server_id) return;
+    if (!state.servers.has(g.server_id)) { state.groups.delete(g.id); return; }       // not mine (should not happen)
+    const people = new Map();
+    (state.serverMembers.get(g.server_id) || new Map()).forEach((row, uid) => people.set(uid, { group_id: g.id, user_id: uid, role: row.role === 'owner' ? 'owner' : 'member', joined_at: row.joined_at }));
+    state.members.set(g.id, people);
+  });
+  return (sm.data || []).map((r) => r.user_id);
+}
+
+function serverSidebarSection(list, term) {
+  list.append(el('div', { class: 'section-label with-action' },
+    el('span', { text: 'Servers' }),
+    el('span', { class: 'sl-actions' },
+      el('button', { class: 'mini-btn mini-text', text: 'Join', attrs: { type: 'button', title: 'Join a server with its 4-digit code', 'aria-label': 'Join a server with a 4-digit code' }, on: { click: () => { closeSidebar(); openServerJoin(); } } }),
+      el('button', { class: 'mini-btn', text: '+', attrs: { type: 'button', title: 'Make a server', 'aria-label': 'Make a server' }, on: { click: () => { closeSidebar(); openServerCreate(); } } }))));
+  if (currentServerId()) {          // inside a server the normal sidebar is a thin rail: only the server pictures
+    serverList().forEach((s) => {
+      const total = serverChannels(s.id).reduce((n, c) => n + (state.unread.get(c.id) || 0), 0);
+      const here = currentServerId() === s.id;
+      const b = el('button', { class: 'chat-item server-item' + (here ? ' active' : ''), attrs: { type: 'button', title: s.name }, on: { click: () => {
+        const last = state.lastChan.get(s.id); const c = serverChannels(s.id).find((x) => x.id === last) || serverChannels(s.id)[0];
+        if (c) { closeSidebar(); openChat('group', c.id); }
+      } } }, serverIcon(s), total && !here ? el('span', { class: 'badge', text: total > 99 ? '99+' : String(total) }) : null);
+      list.append(b);
+    });
+    return;
+  }
+  const shown = serverList().filter((s) => !term || s.name.toLowerCase().includes(term) || serverChannels(s.id).some((c) => c.name.includes(term)));
+  shown.forEach((s) => {
+    const chans = serverChannels(s.id);
+    const total = chans.reduce((n, c) => n + (state.unread.get(c.id) || 0), 0);
+    const open = state.serversOpen.has(s.id) || !!term;
+    const head = el('button', {
+      class: 'chat-item server-item' + (open ? ' open' : '') + (total && !open ? ' unread' : ''),
+      attrs: { type: 'button', 'aria-expanded': String(open) },
+      on: { click: () => { if (state.serversOpen.has(s.id)) state.serversOpen.delete(s.id); else state.serversOpen.add(s.id); renderUsers(); } },
+    }, serverIcon(s), el('span', { class: 'name', text: s.name }),
+    total && !open ? el('span', { class: 'badge', text: total > 99 ? '99+' : String(total) }) : null,
+    el('span', { class: 'caret', text: open ? '▾' : '▸', attrs: { 'aria-hidden': 'true' } }));
+    const gear = el('button', { class: 'mini-btn server-gear', text: '⚙', attrs: { type: 'button', title: 'Open ' + s.name + ' settings', 'aria-label': 'Open ' + s.name + ' settings' }, on: { click: () => { closeSidebar(); openServerPanel(s.id); } } });
+    list.append(el('div', { class: 'server-row' }, head, gear));
+    if (open) {
+      chans.forEach((c) => {
+        const item = chatItem({ key: c.id, avatar: el('span', { class: 'chan-hash', text: chanMark(c), attrs: { 'aria-hidden': 'true' } }), name: c.name, badge: state.unread.get(c.id) || 0, onClick: () => openChat('group', c.id) });
+        item.classList.add('chan-item');
+        list.append(item);
+      });
+    }
+  });
+  if (!shown.length) {
+    list.append(el('div', { class: 'empty-note', text: state.serversReady ? (term ? 'No servers found.' : 'No servers yet. Tap + to make one, or Join to enter a 4-digit code.') : (state.groupsReady ? state.serversError : '') }));
+  }
+}
+
+async function openFirstChannel(sid) {
+  state.serversOpen.add(sid);
+  const first = serverChannels(sid)[0];
+  if (first) await openChat('group', first.id); else renderUsers();
+}
+
+// ---------- Inside a server: thin ChatWorld rail + the server's own sidebar ----------
+const mixHex = (a, b, t) => {
+  const pa = safeColor(a).slice(1), pb = safeColor(b).slice(1);
+  const ch = (i) => Math.round(parseInt(pa.substr(i, 2), 16) * (1 - t) + parseInt(pb.substr(i, 2), 16) * t).toString(16).padStart(2, '0');
+  return '#' + ch(0) + ch(2) + ch(4);
+};
+const SIDEBAR_COLORS = ['#141428', '#1a1033', '#0d1f2d', '#10261f', '#2a1212', '#2b2111', '#1d1d22', '#2a1030'];
+const sidebarBg = (s) => {
+  const base = s.sidebar_color ? safeColor(s.sidebar_color) : mixHex(s.color, '#0b0e1c', 0.86);
+  return 'linear-gradient(180deg,' + base + ',' + mixHex(base, '#05060d', 0.45) + ')';
+};
+
+
+// ---------- Theme: fonts, presets, role names ----------
+const FONT_STACKS = {
+  rounded: '"Nunito","Varela Round",ui-rounded,"Segoe UI",system-ui,sans-serif',
+  serif: 'Georgia,"Times New Roman",serif',
+  mono: 'ui-monospace,Menlo,Consolas,monospace',
+  hand: '"Comic Sans MS","Chalkboard SE","Segoe Print",cursive',
+};
+const FONT_NAMES = { default: 'Normal', rounded: 'Rounded', serif: 'Serif', mono: 'Typewriter', hand: 'Handwriting' };
+const WALL_COLORS = ['#0b0d1c', '#10151f', '#0f1f17', '#1f1020', '#21170d', '#1a1a1a'];
+const THEME_PRESETS = [
+  { name: 'Midnight', color: '#7c5cff', from: '#312e81', to: '#7c5cff', sidebar: '#141428', wall: '#0b0d1c', mine: '#5b4bdb', other: '#1d2040', font: 'default', shape: 'rounded' },
+  { name: 'Sunset', color: '#f97316', from: '#f97316', to: '#ec4899', sidebar: '#2a1212', wall: '#1f1020', mine: '#e8590c', other: '#3a1a2a', font: 'rounded', shape: 'round' },
+  { name: 'Forest', color: '#22c55e', from: '#065f46', to: '#22c55e', sidebar: '#10261f', wall: '#08140f', mine: '#15803d', other: '#16302a', font: 'default', shape: 'rounded' },
+  { name: 'Candy', color: '#ec4899', from: '#ec4899', to: '#8b5cf6', sidebar: '#2a1030', wall: '#1c0f26', mine: '#db2777', other: '#3b1f4d', font: 'rounded', shape: 'round' },
+  { name: 'Ocean', color: '#0ea5e9', from: '#0ea5e9', to: '#14b8a6', sidebar: '#0d1f2d', wall: '#06121c', mine: '#0369a1', other: '#10303f', font: 'default', shape: 'rounded' },
+  { name: 'Terminal', color: '#22c55e', from: '#111827', to: '#4b5563', sidebar: '#0a0f0a', wall: '#030803', mine: '#166534', other: '#0f1a0f', font: 'mono', shape: 'square' },
+];
+const themeOf = (s) => (s && s.theme && typeof s.theme === 'object' ? s.theme : {});
+const roleName = (s, key) => {
+  const custom = (themeOf(s).roles || {})[key];
+  return (custom && String(custom).trim()) || { owner: 'owner', admin: 'admin', co: 'co-owner' }[key];
+};
+const wallUrl = (th) => (th.wall_path ? serverIconUrl(th.wall_path) : null);
+/** A colour choice row: preset swatches, an optional "default" button, and a free colour picker for any colour. */
+function colorRow({ get, set, presets = [], none = '', label }) {
+  const row = el('div', { class: 'swatches color-row' });
+  const draw = () => {
+    const cur = get() || '';
+    const kids = [];
+    if (none) kids.push(el('button', { class: 'swatch side-swatch auto' + (!cur ? ' selected' : ''), text: none, attrs: { type: 'button', 'aria-label': label + ': ' + none }, on: { click: () => { set(''); draw(); } } }));
+    presets.forEach((c) => kids.push(el('button', { class: 'swatch' + (c.toLowerCase() === cur.toLowerCase() ? ' selected' : ''), style: { background: c }, attrs: { type: 'button', 'aria-label': label + ' ' + c }, on: { click: () => { set(c); draw(); } } })));
+    const pick = el('input', { class: 'color-input', attrs: { type: 'color', 'aria-label': label + ': pick any colour', title: 'Pick any colour' } });
+    pick.value = /^#[0-9a-fA-F]{6}$/.test(cur) ? cur.toLowerCase() : '#5865f2';
+    pick.addEventListener('input', () => { set(pick.value); row.querySelectorAll('.swatch.selected').forEach((e) => e.classList.remove('selected')); });
+    kids.push(pick);
+    row.replaceChildren(...kids);
+  };
+  draw();
+  return row;
+}
+
+function applyServerMode() {
+  const app = $('#app'); if (!app) return;
+  const sid = currentServerId(); const s = sid ? state.servers.get(sid) : null;
+  app.classList.toggle('server-mode', !!s);
+  const side = $('#server-side'); side.hidden = !s;
+  if (s) renderServerSide(s);
+  const th = themeOf(s);
+  const wall = th.wall_path ? wallUrl(th) : null;
+  app.classList.toggle('sv-wall', !!s && !!(wall || th.wall));
+  app.classList.toggle('sv-mine', !!s && !!th.bubble_mine);
+  app.classList.toggle('sv-other', !!s && !!th.bubble_other);
+  app.classList.toggle('sv-font', !!s && !!FONT_STACKS[th.font]);
+  if (s) {
+    app.style.setProperty('--sv-wall', wall ? 'linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)), url("' + wall + '") center / cover no-repeat' : (th.wall || 'transparent'));
+    app.style.setProperty('--sv-mine', th.bubble_mine || 'transparent');
+    app.style.setProperty('--sv-other', th.bubble_other || 'transparent');
+    app.style.setProperty('--sv-font', FONT_STACKS[th.font] || 'inherit');
+  }
+  const gid = state.chat.type === 'group' ? state.chat.id : null;
+  $('#composer').classList.toggle('owners-locked', !!gid && isOwnersChannel(gid) && !canPostOwners(gid));
+}
+
+function renderServerSide(s) {
+  const side = $('#server-side');
+  const keep = side.querySelector('.ss-list') ? side.querySelector('.ss-list').scrollTop : 0;
+  side.style.setProperty('--srv', safeColor(s.color));
+  side.style.background = sidebarBg(s);
+  const banner = el('button', { class: 'ss-banner' + (s.banner_path ? ' has-img' : ''), attrs: { type: 'button', title: 'Server settings and people', 'aria-label': s.name + ': settings and people' }, on: { click: () => openServerPanel(s.id) } },
+    el('span', { class: 'ss-title' }, serverIcon(s), el('span', { class: 'ss-name', text: s.name }), el('span', { class: 'ss-caret', text: '⌄', attrs: { 'aria-hidden': 'true' } })));
+  banner.style.backgroundImage = s.banner_path ? 'url("' + serverIconUrl(s.banner_path) + '")' : bannerStyle(s.banner_from, s.banner_to);
+  const chans = serverChannels(s.id);
+  const list = el('nav', { class: 'ss-list', attrs: { 'aria-label': 'Channels' } }, el('div', { class: 'ss-label', text: 'Channels' }));
+  chans.forEach((c) => {
+    const n = state.unread.get(c.id) || 0;
+    const active = state.chat.type === 'group' && state.chat.id === c.id;
+    list.append(el('button', { class: 'ss-chan' + (active ? ' active' : '') + (n && !active ? ' unread' : ''), attrs: { type: 'button', title: c.topic || c.name }, on: { click: () => { closeSidebar(); openChat('group', c.id); } } },
+      el('span', { class: 'chan-hash', text: chanMark(c), attrs: { 'aria-hidden': 'true' } }), el('span', { class: 'ss-cname', text: c.name }),
+      n && !active ? el('span', { class: 'badge', text: n > 99 ? '99+' : String(n) }) : null));
+  });
+  const count = (state.serverMembers.get(s.id) || new Map()).size;
+  const foot = el('div', { class: 'ss-foot' },
+    el('button', { class: 'ss-btn', text: '👥 People (' + count + ')', attrs: { type: 'button' }, on: { click: () => { closeSidebar(); openServerPanel(s.id); const t = document.querySelector('#modal-card [data-sec="people"]'); if (t) t.scrollIntoView(); } } }),
+    el('button', { class: 'ss-btn', text: iAmServerAdmin(s.id) ? '⚙ Settings' : 'ⓘ About', attrs: { type: 'button' }, on: { click: () => { closeSidebar(); openServerPanel(s.id); } } }));
+  side.replaceChildren(...[banner, s.welcome ? el('div', { class: 'ss-welcome', text: s.welcome }) : null, list, foot].filter(Boolean));
+  const nl = side.querySelector('.ss-list'); if (nl) nl.scrollTop = keep;
+}
+
+/** Crops a picture to the wide banner shape (3 to 1) in the browser. */
+async function makeBannerBlob(file, W = 960, H = 320) {
+  if (!/^image\//.test(file.type || '')) throw new Error('Pick a picture file.');
+  if (file.size > 15 * 1024 * 1024) throw new Error('That picture is too big (15 MB at most).');
+  let img = await createImageBitmap(file).catch(() => null);
+  let w, h;
+  if (img) { w = img.width; h = img.height; } else {
+    img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('That picture could not be opened.')); i.src = URL.createObjectURL(file); });
+    w = img.naturalWidth; h = img.naturalHeight;
+  }
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const k = Math.max(W / w, H / h), dw = w * k, dh = h * k;
+  c.getContext('2d').drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+  const blob = await new Promise((res) => c.toBlob(res, 'image/jpeg', 0.85));
+  if (!blob) throw new Error('That picture could not be used.');
+  return { blob, url: URL.createObjectURL(blob) };
+}
+
+// ---------- Make a server ----------
+function openServerCreate() {
+  if (!state.serversReady) { toast(state.serversError || 'Servers are not ready yet.', 'error'); return; }
+  const card = $('#modal-card');
+  state.openServer = null;
+  let emoji = SERVER_EMOJIS[0], color = SERVER_COLORS[0];
+  const nameInput = el('input', { attrs: { type: 'text', maxlength: '30', placeholder: 'Server name', autocomplete: 'off', id: 'server-name' } });
+  const emojiInput = el('input', { class: 'emoji-input', attrs: { type: 'text', maxlength: '4', 'aria-label': 'Server emoji', autocomplete: 'off' } });
+  emojiInput.value = emoji;
+  const preview = el('div', { class: 'server-preview' });
+  const drawPreview = () => preview.replaceChildren(serverIcon({ color, icon_emoji: emojiInput.value.trim() || emoji }, 'xl'));
+  emojiInput.addEventListener('input', drawPreview);
+  const emojiRow = el('div', { class: 'emoji-row' }, SERVER_EMOJIS.map((e) => el('button', { class: 'emoji-pick', text: e, attrs: { type: 'button', 'aria-label': 'Use ' + e }, on: { click: () => { emojiInput.value = e; drawPreview(); } } })));
+  const swatches = el('div', { class: 'swatches' });
+  const drawSwatches = () => {
+    swatches.replaceChildren(...SERVER_COLORS.map((c) => el('button', { class: 'swatch' + (c === color ? ' selected' : ''), style: { background: c }, attrs: { type: 'button', 'aria-label': 'Colour ' + c }, on: { click: () => { color = c; drawSwatches(); drawPreview(); } } })));
+  };
+  drawSwatches(); drawPreview();
+  const err = el('div', { class: 'form-error' });
+  const make = el('button', { class: 'btn btn-primary', text: 'Make server', attrs: { type: 'submit' } });
+  const form = el('form', { class: 'form' },
+    el('label', { text: 'Server name' }), nameInput,
+    el('label', { text: 'Emoji' }), el('div', { class: 'inline-form' }, emojiInput), emojiRow,
+    el('label', { text: 'Colour' }), swatches, err, make);
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault(); err.textContent = '';
+    const name = nameInput.value.trim();
+    if (name.length < 2) { err.textContent = 'Give the server a name (2 to 30 letters).'; return; }
+    make.disabled = true; make.textContent = 'Making…';
+    const { data, error } = await db.rpc('server_create', { p_name: name, p_emoji: emojiInput.value.trim() || emoji, p_color: color });
+    make.disabled = false; make.textContent = 'Make server';
+    if (error) { err.textContent = serverError(error); return; }
+    closeModal();
+    await loadGroups();
+    await openFirstChannel(data.id);
+    toast('Server made! Share its 4-digit code to invite people.', 'success');
+    openServerPanel(data.id);
+  });
+  card.replaceChildren(
+    el('button', { class: 'icon-btn modal-close', text: '✕', attrs: { type: 'button', 'aria-label': 'Close' }, on: { click: closeModal } }),
+    el('h3', { text: 'Make a server' }),
+    el('p', { class: 'muted', text: 'Your own space with channels. You can change everything later.' }),
+    preview, form);
+  $('#modal').hidden = false;
+  nameInput.focus();
+}
+
+// ---------- Join a server with the 4-digit code ----------
+function openServerJoin() {
+  if (!state.serversReady) { toast(state.serversError || 'Servers are not ready yet.', 'error'); return; }
+  state.openServer = null;
+  const card = $('#modal-card');
+  const code = el('input', { class: 'code-input', attrs: { type: 'text', inputmode: 'numeric', pattern: '[0-9]*', maxlength: '4', placeholder: '0000', autocomplete: 'off', 'aria-label': '4-digit server code', id: 'server-code' } });
+  code.addEventListener('input', () => { code.value = code.value.replace(/\D/g, '').slice(0, 4); });
+  const err = el('div', { class: 'form-error' });
+  const go = el('button', { class: 'btn btn-primary', text: 'Join server', attrs: { type: 'submit' } });
+  const form = el('form', { class: 'form' }, code, err, go);
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault(); err.textContent = '';
+    if (code.value.length !== 4) { err.textContent = 'The code is 4 numbers, like 0427.'; return; }
+    go.disabled = true; go.textContent = 'Joining…';
+    const { data, error } = await db.rpc('server_join', { p_code: code.value });
+    go.disabled = false; go.textContent = 'Join server';
+    if (error) { err.textContent = serverError(error); return; }
+    if (!data || !data.ok) { err.textContent = (data && data.error) || 'That did not work. Try again.'; code.select(); return; }
+    closeModal();
+    await loadGroups();
+    const s = state.servers.get(data.server_id);
+    await openFirstChannel(data.server_id);
+    toast('You joined ' + (s ? s.name : 'the server') + '!', 'success');
+  });
+  card.replaceChildren(
+    el('button', { class: 'icon-btn modal-close', text: '✕', attrs: { type: 'button', 'aria-label': 'Close' }, on: { click: closeModal } }),
+    el('h3', { text: 'Join a server' }),
+    el('p', { class: 'muted', text: 'Type the 4-digit code the server owner gave you.' }),
+    form);
+  $('#modal').hidden = false;
+  code.focus();
+}
+
+// ---------- The server window (settings for admins, info for everyone else) ----------
+function openServerPanel(sid, incoming) {
+  const s = state.servers.get(sid);
+  if (!s) return;
+  state.openServer = sid; state.openGroupInfo = null;
+  const role = serverRoleOf(sid), admin = role === 'owner' || role === 'admin', owner = role === 'owner';
+  const card = $('#modal-card');
+  card.className = 'modal-card server-card';
+  const err = el('div', { class: 'form-error' });
+  // keep = true: reload the window but keep any look changes that are not saved yet (channel and people buttons)
+  const refresh = async (keep = true) => {
+    const top = $('#modal-card').scrollTop;
+    await loadGroups();
+    if (state.servers.has(sid)) { openServerPanel(sid, keep && admin ? draft : undefined); $('#modal-card').scrollTop = top; }
+  };
+  const run = async (promise, okText) => {
+    err.textContent = '';
+    const res = await promise;
+    if (res.error) { err.textContent = serverError(res.error); return null; }
+    if (okText) toast(okText, 'success');
+    return res;
+  };
+  const th0 = themeOf(s);
+  const draft = incoming || { name: s.name, description: s.description || '', emoji: s.icon_emoji, color: s.color, from: s.banner_from, to: s.banner_to, newIcon: null, removeIcon: false,
+    sidebar: s.sidebar_color || '', welcome: s.welcome || '', newBanner: null, removeBanner: false,
+    theme: { wall: th0.wall || '', bubble_mine: th0.bubble_mine || '', bubble_other: th0.bubble_other || '', font: th0.font || 'default', shape: th0.shape || 'rounded', roles: Object.assign({ owner: '', admin: '', co: '' }, th0.roles || {}) },
+    newWall: null, removeWall: false };
+  const people = [...(state.serverMembers.get(sid) || new Map()).values()];
+  const rank = { owner: 0, admin: 1, member: 2 };
+
+  // Banner
+  const banner = el('div', { class: 'server-banner' });
+  const drawBanner = () => {
+    const bUrl = draft.newBanner ? draft.newBanner.url : (draft.removeBanner ? null : (s.banner_path ? serverIconUrl(s.banner_path) : null));
+    banner.style.background = bUrl ? 'center / cover url("' + bUrl + '")' : bannerStyle(draft.from, draft.to);
+    banner.classList.toggle('has-img', !!bUrl);
+    const url = draft.newIcon ? draft.newIcon.url : (draft.removeIcon ? null : (s.icon_path ? serverIconUrl(s.icon_path) : null));
+    banner.replaceChildren(...[
+      serverIcon({ color: draft.color, icon_emoji: draft.emoji, _previewUrl: url, theme: { shape: draft.theme.shape } }, 'xl'),
+      el('h3', { text: draft.name || s.name }),
+      el('p', { class: 'server-meta', text: people.length + (people.length === 1 ? ' member' : ' members') }),
+      draft.description ? el('p', { class: 'server-about', text: draft.description }) : null].filter(Boolean));
+  };
+  drawBanner();
+
+  const sections = [];
+
+  // --- Look (admins) ---
+  if (admin) {
+    const nameIn = el('input', { attrs: { type: 'text', maxlength: '30', autocomplete: 'off' } }); nameIn.value = draft.name;
+    nameIn.addEventListener('input', () => { draft.name = nameIn.value; drawBanner(); });
+    const aboutIn = el('textarea', { attrs: { maxlength: '200', rows: '3', placeholder: 'What is this server about?' } }); aboutIn.value = draft.description;
+    aboutIn.addEventListener('input', () => { draft.description = aboutIn.value; drawBanner(); });
+    const emojiIn = el('input', { class: 'emoji-input', attrs: { type: 'text', maxlength: '4', autocomplete: 'off', 'aria-label': 'Server emoji' } }); emojiIn.value = draft.emoji;
+    emojiIn.addEventListener('input', () => { draft.emoji = emojiIn.value.trim() || s.icon_emoji; drawBanner(); });
+    const file = el('input', { attrs: { type: 'file', accept: 'image/jpeg,image/png,image/webp', hidden: '' } });
+    const removePic = el('button', { class: 'btn btn-ghost small', text: 'Remove picture', attrs: { type: 'button' } });
+    const syncRemove = () => { removePic.hidden = !(draft.newIcon || (s.icon_path && !draft.removeIcon)); };
+    syncRemove();
+    file.addEventListener('change', async () => {
+      const f = file.files[0]; file.value = ''; if (!f) return;
+      try {
+        const out = await cropAvatar(f); if (!out) return;
+        if (draft.newIcon) URL.revokeObjectURL(draft.newIcon.url);
+        draft.newIcon = out; draft.removeIcon = false; drawBanner(); syncRemove();
+      } catch (e) { err.textContent = e.message || 'That picture could not be used.'; }
+    });
+    removePic.addEventListener('click', () => { if (draft.newIcon) { URL.revokeObjectURL(draft.newIcon.url); draft.newIcon = null; } draft.removeIcon = !!s.icon_path; drawBanner(); syncRemove(); });
+    const emojiRow = el('div', { class: 'emoji-row' }, SERVER_EMOJIS.map((e) => el('button', { class: 'emoji-pick', text: e, attrs: { type: 'button', 'aria-label': 'Use ' + e }, on: { click: () => { emojiIn.value = e; draft.emoji = e; drawBanner(); } } })));
+    const sw = colorRow({ label: 'Accent colour', presets: SERVER_COLORS, get: () => draft.color, set: (c) => { draft.color = c || draft.color; drawBanner(); } });
+    const bn = el('div', { class: 'swatches banner-swatches' });
+    const drawBn = () => bn.replaceChildren(...SERVER_BANNERS.map(([a, b]) => el('button', { class: 'swatch banner-swatch' + (a === draft.from && b === draft.to ? ' selected' : ''), style: { background: bannerStyle(a, b) }, attrs: { type: 'button', 'aria-label': 'Banner ' + a + ' to ' + b }, on: { click: () => { draft.from = a; draft.to = b; drawBn(); drawBanner(); } } })));
+    drawBn();
+    // banner picture (the wide picture at the top of the server sidebar)
+    const bfile = el('input', { attrs: { type: 'file', accept: 'image/*', hidden: '' } });
+    const bremove = el('button', { class: 'btn btn-ghost small', text: 'Remove banner picture', attrs: { type: 'button' } });
+    const syncB = () => { bremove.hidden = !(draft.newBanner || (s.banner_path && !draft.removeBanner)); };
+    syncB();
+    bfile.addEventListener('change', async () => {
+      const f = bfile.files[0]; bfile.value = ''; if (!f) return;
+      try {
+        const out = await makeBannerBlob(f);
+        if (draft.newBanner) URL.revokeObjectURL(draft.newBanner.url);
+        draft.newBanner = out; draft.removeBanner = false; drawBanner(); syncB();
+      } catch (e) { err.textContent = e.message || 'That picture could not be used.'; }
+    });
+    bremove.addEventListener('click', () => { if (draft.newBanner) { URL.revokeObjectURL(draft.newBanner.url); draft.newBanner = null; } draft.removeBanner = !!s.banner_path; drawBanner(); syncB(); });
+    // sidebar colour
+    const ssw = colorRow({ label: 'Sidebar colour', presets: SIDEBAR_COLORS, none: 'Auto', get: () => draft.sidebar, set: (c) => { draft.sidebar = c; } });
+    const welcomeIn = el('textarea', { attrs: { maxlength: '300', rows: '3', placeholder: 'A message shown under the banner, like rules or a welcome.' } }); welcomeIn.value = draft.welcome;
+    welcomeIn.addEventListener('input', () => { draft.welcome = welcomeIn.value; });
+    // ---- everything else: presets, wallpaper, bubbles, font, shape, role names
+    const T = draft.theme;
+    const presetRow = el('div', { class: 'preset-row' }, THEME_PRESETS.map((pr) => el('button', { class: 'preset-btn', text: pr.name, style: { background: 'linear-gradient(135deg,' + pr.from + ',' + pr.to + ')' }, attrs: { type: 'button', title: 'Use the ' + pr.name + ' look' }, on: { click: () => {
+      Object.assign(draft, { color: pr.color, from: pr.from, to: pr.to, sidebar: pr.sidebar });
+      Object.assign(T, { wall: pr.wall, bubble_mine: pr.mine, bubble_other: pr.other, font: pr.font, shape: pr.shape });
+      const top = $('#modal-card').scrollTop; openServerPanel(sid, draft); $('#modal-card').scrollTop = top;
+    } } })));
+    const fromRow = colorRow({ label: 'Banner start colour', get: () => draft.from, set: (c) => { draft.from = c || draft.from; drawBn(); drawBanner(); } });
+    const toRow = colorRow({ label: 'Banner end colour', get: () => draft.to, set: (c) => { draft.to = c || draft.to; drawBn(); drawBanner(); } });
+    const wallRow = colorRow({ label: 'Chat background colour', presets: WALL_COLORS, none: 'Default', get: () => T.wall, set: (c) => { T.wall = c; } });
+    const wfile = el('input', { attrs: { type: 'file', accept: 'image/*', hidden: '' } });
+    const wremove = el('button', { class: 'btn btn-ghost small', text: 'Remove wallpaper', attrs: { type: 'button' } });
+    const hadWall = !!th0.wall_path;
+    const syncW = () => { wremove.hidden = !(draft.newWall || (hadWall && !draft.removeWall)); };
+    syncW();
+    wfile.addEventListener('change', async () => {
+      const f = wfile.files[0]; wfile.value = ''; if (!f) return;
+      try { const out = await makeBannerBlob(f, 1280, 720); if (draft.newWall) URL.revokeObjectURL(draft.newWall.url); draft.newWall = out; draft.removeWall = false; syncW(); toast('Wallpaper ready. Press Save changes.'); }
+      catch (e) { err.textContent = e.message || 'That picture could not be used.'; }
+    });
+    wremove.addEventListener('click', () => { if (draft.newWall) { URL.revokeObjectURL(draft.newWall.url); draft.newWall = null; } draft.removeWall = hadWall; syncW(); });
+    const mineRow = colorRow({ label: 'My message colour', none: 'Default', presets: ['#5b4bdb', '#e8590c', '#15803d', '#db2777', '#0369a1', '#166534'], get: () => T.bubble_mine, set: (c) => { T.bubble_mine = c; } });
+    const otherRow = colorRow({ label: "Other people's message colour", none: 'Default', presets: ['#1d2040', '#3a1a2a', '#16302a', '#3b1f4d', '#10303f', '#0f1a0f'], get: () => T.bubble_other, set: (c) => { T.bubble_other = c; } });
+    const fontSel = el('select', { attrs: { 'aria-label': 'Server font' } }, Object.entries(FONT_NAMES).map(([k, n]) => el('option', { text: n, attrs: { value: k } })));
+    fontSel.value = T.font; fontSel.addEventListener('change', () => { T.font = fontSel.value; });
+    const shapeSel = el('select', { attrs: { 'aria-label': 'Server picture shape' } },
+      el('option', { text: 'Rounded square', attrs: { value: 'rounded' } }), el('option', { text: 'Circle', attrs: { value: 'round' } }), el('option', { text: 'Square', attrs: { value: 'square' } }));
+    shapeSel.value = T.shape; shapeSel.addEventListener('change', () => { T.shape = shapeSel.value; drawBanner(); });
+    const roleIn = (key, ph, text) => {
+      const i = el('input', { attrs: { type: 'text', maxlength: '16', placeholder: ph, autocomplete: 'off' } }); i.value = T.roles[key] || '';
+      i.addEventListener('input', () => { T.roles[key] = i.value; });
+      return el('label', { text }, i);
+    };
+    const more = el('details', { class: 'theme-more' },
+      el('summary', { text: '🎨 Customise everything' }),
+      el('div', { class: 'srv-sub' }, el('label', { text: 'Quick looks (changes all the colours, font and shape at once)' }), presetRow),
+      el('div', { class: 'srv-sub' }, el('label', { text: 'Banner colours: start and end' }), fromRow, toRow),
+      el('div', { class: 'srv-sub' }, el('label', { text: 'Chat background colour' }), wallRow),
+      el('div', { class: 'srv-sub' }, el('label', { text: 'Chat wallpaper picture' }),
+        el('div', { class: 'banner-pick' }, el('button', { class: 'btn btn-ghost small', text: 'Upload wallpaper', attrs: { type: 'button' }, on: { click: () => wfile.click() } }), wremove, wfile)),
+      el('div', { class: 'srv-sub' }, el('label', { text: 'My message colour' }), mineRow),
+      el('div', { class: 'srv-sub' }, el('label', { text: "Other people's message colour" }), otherRow),
+      el('div', { class: 'srv-sub' }, el('label', { text: 'Font' }), fontSel),
+      el('div', { class: 'srv-sub' }, el('label', { text: 'Server picture shape' }), shapeSel),
+      el('div', { class: 'srv-sub' }, el('label', { text: 'Role names (what people are called here)' }),
+        el('div', { class: 'role-inputs' }, roleIn('owner', 'owner', 'The owner'), roleIn('admin', 'admin', 'Admins'), roleIn('co', 'co-owner', 'Co-owners'))),
+      el('p', { class: 'field-note', text: 'Each channel can also have its own emoji: look under Channels below. Nothing changes for others until you press Save changes.' }));
+    if (incoming) more.open = true;
+    const save = el('button', { class: 'btn btn-primary save-changes-btn', text: 'Save changes', attrs: { type: 'button' } });
+    save.addEventListener('click', async () => {
+      err.textContent = '';
+      if (draft.name.trim().length < 2) { err.textContent = 'The server name must be 2 to 30 characters.'; return; }
+      save.disabled = true; save.textContent = 'Saving…';
+      try {
+        const r = await run(db.rpc('server_update', { p_server: sid, p_name: draft.name.trim(), p_description: draft.description.trim(), p_emoji: draft.emoji, p_color: draft.color, p_banner_from: draft.from, p_banner_to: draft.to }));
+        if (!r) return;
+        const st = await run(db.rpc('server_style_update', { p_server: sid, p_sidebar_color: draft.sidebar, p_welcome: draft.welcome.trim() }));
+        if (!st) return;
+        if (draft.newBanner) {
+          const bpath = sid + '/banner-' + Date.now() + '.jpg';
+          const up = await db.storage.from('server-icons').upload(bpath, draft.newBanner.blob, { contentType: 'image/jpeg', cacheControl: '31536000', upsert: false });
+          if (up.error) { err.textContent = serverError({ message: 'banner upload: ' + (up.error.message || '') }); return; }
+          const set = await run(db.rpc('server_set_banner_path', { p_server: sid, p_path: bpath }));
+          if (!set) { db.storage.from('server-icons').remove([bpath]).catch(() => {}); return; }
+          if (set.data) db.storage.from('server-icons').remove([set.data]).catch(() => {});
+        } else if (draft.removeBanner && s.banner_path) {
+          const set = await run(db.rpc('server_set_banner_path', { p_server: sid, p_path: null }));
+          if (!set) return;
+          if (set.data) db.storage.from('server-icons').remove([set.data]).catch(() => {});
+        }
+        {
+          let wpath = th0.wall_path || '';
+          let newWallPath = null;
+          if (draft.newWall) {
+            newWallPath = sid + '/wall-' + Date.now() + '.jpg';
+            const up = await db.storage.from('server-icons').upload(newWallPath, draft.newWall.blob, { contentType: 'image/jpeg', cacheControl: '31536000', upsert: false });
+            if (up.error) { err.textContent = serverError({ message: 'wallpaper upload: ' + (up.error.message || '') }); return; }
+            wpath = newWallPath;
+          } else if (draft.removeWall) wpath = '';
+          const roles = {}; Object.entries(draft.theme.roles).forEach(([k, v]) => { if (String(v).trim()) roles[k] = String(v).trim(); });
+          const theme = { wall: draft.theme.wall || '', bubble_mine: draft.theme.bubble_mine || '', bubble_other: draft.theme.bubble_other || '', font: draft.theme.font, shape: draft.theme.shape, roles, wall_path: wpath };
+          const tr = await run(db.rpc('server_theme_update', { p_server: sid, p_theme: theme }));
+          if (!tr) { if (newWallPath) db.storage.from('server-icons').remove([newWallPath]).catch(() => {}); return; }
+          if (tr.data) db.storage.from('server-icons').remove([tr.data]).catch(() => {});
+        }
+        if (draft.newIcon) {
+          const path = sid + '/' + Date.now() + '.jpg';
+          const up = await db.storage.from('server-icons').upload(path, draft.newIcon.blob, { contentType: 'image/jpeg', cacheControl: '31536000', upsert: false });
+          if (up.error) { err.textContent = serverError({ message: 'icon upload: ' + (up.error.message || '') }); return; }
+          const set = await run(db.rpc('server_set_icon_path', { p_server: sid, p_path: path }));
+          if (!set) { db.storage.from('server-icons').remove([path]).catch(() => {}); return; }
+          if (set.data) db.storage.from('server-icons').remove([set.data]).catch(() => {});
+        } else if (draft.removeIcon && s.icon_path) {
+          const set = await run(db.rpc('server_set_icon_path', { p_server: sid, p_path: null }));
+          if (!set) return;
+          if (set.data) db.storage.from('server-icons').remove([set.data]).catch(() => {});
+        }
+        toast('Server saved.', 'success');
+        await refresh(false);
+      } finally { save.disabled = false; save.textContent = 'Save changes'; }
+    });
+    sections.push(el('div', { class: 'srv-section' },
+      el('label', { text: 'Server name' }), nameIn,
+      el('label', { text: 'About' }), aboutIn,
+      el('label', { text: 'Picture or emoji' }),
+      el('div', { class: 'inline-form' }, emojiIn, el('button', { class: 'btn btn-ghost small', text: 'Upload picture', attrs: { type: 'button' }, on: { click: () => file.click() } }), removePic, file),
+      emojiRow,
+      el('label', { text: 'Colour' }), sw,
+      el('label', { text: 'Banner colours' }), bn,
+      el('label', { text: 'Banner picture' }),
+      el('div', { class: 'banner-pick' }, el('button', { class: 'btn btn-ghost small', text: 'Upload banner picture', attrs: { type: 'button' }, on: { click: () => bfile.click() } }), bremove, bfile),
+      el('p', { class: 'field-note', text: 'It is cropped to a wide strip and shown at the top of your server sidebar.' }),
+      el('label', { text: 'Sidebar colour' }), ssw,
+      el('label', { text: 'Welcome message' }), welcomeIn,
+      more,
+      save));
+  }
+
+  // --- Join code (admins) ---
+  if (admin) {
+    const codeBox = el('div', { class: 'server-code', text: '····' });
+    let currentCode = '';
+    const showCode = async () => {
+      const { data, error } = await db.rpc('server_code_get', { p_server: sid });
+      if (error) { codeBox.textContent = '----'; return; }
+      currentCode = data || ''; codeBox.textContent = currentCode;
+    };
+    showCode();
+    const copy = el('button', { class: 'btn btn-ghost small', text: 'Copy', attrs: { type: 'button' }, on: { click: async () => {
+      try { await navigator.clipboard.writeText(currentCode); toast('Code copied.', 'success'); } catch (e) { toast('Your code is ' + currentCode, 'success'); }
+    } } });
+    const renew = el('button', { class: 'btn btn-ghost small', text: 'Make a new code', attrs: { type: 'button' }, on: { click: async () => {
+      if (!confirm('Make a new code? The old code stops working. People already inside stay in.')) return;
+      const r = await run(db.rpc('server_code_regenerate', { p_server: sid }), 'New code made.');
+      if (r) { currentCode = r.data || ''; codeBox.textContent = currentCode; }
+    } } });
+    sections.push(el('div', { class: 'srv-section' },
+      el('label', { text: 'Join code' }), codeBox,
+      el('p', { class: 'field-note', text: 'Give this code to people. They tap Join in the Servers list and type it in.' }),
+      el('div', { class: 'inline-form' }, copy, renew)));
+  }
+
+  // --- Channels ---
+  const chans = serverChannels(sid);
+  if (admin) {
+    const rows = chans.map((c, i) => {
+      const n = el('input', { attrs: { type: 'text', maxlength: '30', 'aria-label': 'Channel name', autocomplete: 'off' } }); n.value = c.name;
+      const t = el('input', { attrs: { type: 'text', maxlength: '120', placeholder: 'Topic (optional)', 'aria-label': 'Channel topic', autocomplete: 'off' } }); t.value = c.topic || '';
+      const ic = el('input', { class: 'chan-icon-input', attrs: { type: 'text', maxlength: '4', placeholder: chanMark({ kind: c.kind }), 'aria-label': 'Channel emoji (leave empty for the normal sign)', title: 'Channel emoji', autocomplete: 'off' } }); ic.value = c.icon || '';
+      const move = async (d) => {
+        const ids = chans.map((x) => x.id); const j = i + d; if (j < 0 || j >= ids.length) return;
+        [ids[i], ids[j]] = [ids[j], ids[i]];
+        if (await run(db.rpc('server_channel_order', { p_server: sid, p_order: ids }))) await refresh();
+      };
+      return el('div', { class: 'chan-edit' },
+        el('div', { class: 'chan-edit-fields' }, ic, n, t),
+        el('div', { class: 'chan-edit-btns' },
+          el('button', { class: 'btn btn-ghost small', text: 'Save', attrs: { type: 'button' }, on: { click: async () => { if (await run(db.rpc('server_channel_update', Object.assign({ p_channel: c.id, p_name: n.value, p_topic: t.value }, (ic.value.trim() || c.icon) ? { p_icon: ic.value.trim() } : {})), 'Channel saved.')) await refresh(); } } }),
+          el('button', { class: 'btn btn-ghost small', text: '↑', attrs: { type: 'button', 'aria-label': 'Move up' }, on: { click: () => move(-1) } }),
+          el('button', { class: 'btn btn-ghost small', text: '↓', attrs: { type: 'button', 'aria-label': 'Move down' }, on: { click: () => move(1) } }),
+          el('button', { class: 'btn btn-ghost small', text: 'Delete', attrs: { type: 'button' }, on: { click: async () => {
+            if (!confirm('Delete #' + c.name + '? All its messages will be lost.')) return;
+            if (await run(db.rpc('server_channel_delete', { p_channel: c.id }), 'Channel deleted.')) await refresh();
+          } } })));
+    });
+    const newName = el('input', { attrs: { type: 'text', maxlength: '30', placeholder: 'new-channel', 'aria-label': 'New channel name', autocomplete: 'off' } });
+    const newTopic = el('input', { attrs: { type: 'text', maxlength: '120', placeholder: 'Topic (optional)', 'aria-label': 'New channel topic', autocomplete: 'off' } });
+    const kindSel = el('select', { attrs: { 'aria-label': 'Channel type' } },
+      el('option', { text: '# Text channel', attrs: { value: 'text' } }),
+      el('option', { text: '🖼 Pictures and videos only', attrs: { value: 'media' } }),
+      el('option', { text: '📢 Owners only (everyone can read)', attrs: { value: 'owners' } }));
+    const add = el('button', { class: 'btn btn-primary small', text: 'Add channel', attrs: { type: 'button' }, on: { click: async () => {
+      if (!newName.value.trim()) { err.textContent = 'Type a name for the channel.'; return; }
+      if (await run(db.rpc('server_channel_create', Object.assign({ p_server: sid, p_name: newName.value, p_topic: newTopic.value }, kindSel.value !== 'text' ? { p_kind: kindSel.value } : {})), 'Channel added.')) await refresh();
+    } } });
+    sections.push(el('div', { class: 'srv-section' }, el('label', { text: 'Channels (' + chans.length + ' of 15)' }), rows,
+      el('div', { class: 'chan-edit new' }, el('div', { class: 'chan-edit-fields' }, el('span', { class: 'chan-hash', text: '+' }), newName, newTopic), el('div', { class: 'chan-edit-btns' }, kindSel, add)),
+      el('p', { class: 'field-note', text: 'Channel names use small letters, numbers and dashes. A pictures-and-videos channel only accepts photos and videos. An owners-only channel can be read by everyone but only the owner and co-owners can post. Pick the type when you add it.' })));
+  } else {
+    sections.push(el('div', { class: 'srv-section' }, el('label', { text: 'Channels' }), el('div', { class: 'member-list tall' }, chans.map((c) =>
+      el('button', { class: 'chan-link', attrs: { type: 'button' }, on: { click: () => { closeModal(); openFirstChannelOf(sid, c.id); } } },
+        el('span', { class: 'chan-hash', text: chanMark(c) }), el('span', { class: 'member-name', text: c.name }), c.topic ? el('span', { class: 'field-note', text: c.topic }) : null)))));
+  }
+
+  // --- People ---
+  const rows = people.sort((a, b) => (rank[a.role] - rank[b.role]) || nameOf(profileOf(a.user_id)).localeCompare(nameOf(profileOf(b.user_id)))).map((m) => {
+    const p = profileOf(m.user_id);
+    const mine = m.user_id === state.user.id;
+    const canRemove = !mine && admin && (owner ? m.role !== 'owner' : m.role === 'member');
+    const act = [];
+    if (owner && !mine && m.role !== 'owner') {
+      act.push(el('button', { class: 'btn btn-ghost small', text: m.role === 'admin' ? 'Remove ' + roleName(s, 'admin') : 'Make ' + roleName(s, 'admin'), attrs: { type: 'button' }, on: { click: async () => {
+        if (await run(db.rpc('server_member_role', { p_server: sid, p_user: m.user_id, p_role: m.role === 'admin' ? 'member' : 'admin' }))) await refresh();
+      } } }));
+    }
+    if (owner && !mine && m.role !== 'owner') {
+      act.push(el('button', { class: 'btn btn-ghost small', text: m.is_poster ? 'Remove ' + roleName(s, 'co') : 'Make ' + roleName(s, 'co'), attrs: { type: 'button' }, on: { click: async () => {
+        if (await run(db.rpc('server_member_poster', { p_server: sid, p_user: m.user_id, p_on: !m.is_poster }))) await refresh();
+      } } }));
+    }
+    if (canRemove) {
+      act.push(el('button', { class: 'btn btn-ghost small', text: 'Kick', attrs: { type: 'button' }, on: { click: async () => {
+        if (!confirm('Kick ' + nameOf(p) + '? They can join again with the code.')) return;
+        if (await run(db.rpc('server_kick', { p_server: sid, p_user: m.user_id, p_ban: false }), nameOf(p) + ' was kicked.')) await refresh();
+      } } }));
+      act.push(el('button', { class: 'btn btn-ghost small', text: 'Ban', attrs: { type: 'button' }, on: { click: async () => {
+        if (!confirm('Ban ' + nameOf(p) + '? They cannot join again, even with the code.')) return;
+        if (await run(db.rpc('server_kick', { p_server: sid, p_user: m.user_id, p_ban: true }), nameOf(p) + ' was banned.')) await refresh();
+      } } }));
+    }
+    return el('div', { class: 'member-row wrap' }, makeAvatar(p, 'sm'),
+      el('span', { class: 'member-name', text: nameOf(p) + (mine ? ' (you)' : '') }),
+      m.role !== 'member' ? el('span', { class: 'owner-tag', text: roleName(s, m.role) }) : (m.is_poster ? el('span', { class: 'owner-tag', text: roleName(s, 'co') }) : null),
+      act.length ? el('span', { class: 'member-actions' }, act) : null);
+  });
+  sections.push(el('div', { class: 'srv-section', attrs: { 'data-sec': 'people' } }, el('label', { text: 'People' }),
+    owner ? el('p', { class: 'field-note', text: 'Co-owners can post in owners-only channels, like the owner. They get no other powers.' }) : null,
+    el('div', { class: 'member-list tall' }, rows)));
+
+  // --- Banned (admins) ---
+  if (admin) {
+    const box = el('div', { class: 'member-list' }, el('div', { class: 'empty-note', text: 'Loading…' }));
+    db.rpc('server_bans_list', { p_server: sid }).then(async ({ data, error }) => {
+      if (error) { box.replaceChildren(el('div', { class: 'empty-note', text: 'Could not load the ban list.' })); return; }
+      await ensureProfiles((data || []).map((r) => r.user_id));
+      if (!data || !data.length) { box.replaceChildren(el('div', { class: 'empty-note', text: 'No one is banned.' })); return; }
+      box.replaceChildren(...data.map((r) => {
+        const p = profileOf(r.user_id);
+        return el('div', { class: 'member-row' }, makeAvatar(p, 'sm'), el('span', { class: 'member-name', text: nameOf(p) }),
+          el('button', { class: 'btn btn-ghost small', text: 'Unban', attrs: { type: 'button' }, on: { click: async () => { if (await run(db.rpc('server_unban', { p_server: sid, p_user: r.user_id }), nameOf(p) + ' was unbanned.')) await refresh(); } } }));
+      }));
+    });
+    sections.push(el('div', { class: 'srv-section' }, el('label', { text: 'Banned people' }), box));
+  }
+
+  // --- Leave / give away / delete ---
+  const foot = [];
+  if (!owner) {
+    foot.push(el('button', { class: 'btn btn-leave', text: 'Leave server', attrs: { type: 'button' }, on: { click: async () => {
+      if (!confirm('Leave "' + s.name + '"? You can join again with the code.')) return;
+      if (await run(db.rpc('server_leave', { p_server: sid }))) { closeModal(); await loadGroups(); toast('You left ' + s.name + '.'); }
+    } } }));
+  } else {
+    const others = people.filter((m) => m.user_id !== state.user.id);
+    if (others.length) {
+      const pick = el('select', { attrs: { 'aria-label': 'Who gets the server' } }, others.map((m) => el('option', { text: nameOf(profileOf(m.user_id)), attrs: { value: m.user_id } })));
+      foot.push(el('div', { class: 'inline-form' }, pick, el('button', { class: 'btn btn-ghost small', text: 'Give server', attrs: { type: 'button' }, on: { click: async () => {
+        if (!confirm('Give "' + s.name + '" to ' + pick.selectedOptions[0].text + '? You will become an admin.')) return;
+        if (await run(db.rpc('server_transfer', { p_server: sid, p_user: pick.value }), 'Server given away.')) await refresh();
+      } } })));
+    }
+    foot.push(el('button', { class: 'btn btn-leave', text: 'Delete server', attrs: { type: 'button' }, on: { click: async () => {
+      const typed = window.prompt('This deletes the server and ALL its messages for everyone.\nType the server name to confirm:\n' + s.name);
+      if (typed === null) return;
+      if (typed.trim() !== s.name) { err.textContent = 'The name did not match, so nothing was deleted.'; return; }
+      const r = await run(db.rpc('server_delete', { p_server: sid }));
+      if (!r) return;
+      db.storage.from('server-icons').remove([r.data, s.banner_path, themeOf(s).wall_path].filter(Boolean)).catch(() => {});
+      closeModal(); await loadGroups(); toast('Server deleted.');
+    } } }));
+  }
+
+  card.replaceChildren(
+    el('button', { class: 'icon-btn modal-close', text: '✕', attrs: { type: 'button', 'aria-label': 'Close' }, on: { click: closeModal } }),
+    banner,
+    el('div', { class: 'form srv-form' }, sections, err, el('div', { class: 'call-actions' }, foot)));
+  $('#modal').hidden = false;
+}
+async function openFirstChannelOf(sid, cid) { state.serversOpen.add(sid); await openChat('group', cid); }
+
+/** An admin removes someone else's message in a server channel. */
+async function serverDeleteMessage(m) {
+  if (!window.confirm('Delete this message for everyone?')) return;
+  const { error } = await db.rpc('server_delete_message', { p_mid: m.id });
+  if (error) { toast(serverError(error), 'error'); return; }
+  removeMessageLocally(m.id);
+  toast('Message deleted.', 'success');
 }
 
 // =====================================================================
@@ -9252,7 +10107,8 @@ async function openChat(type, id = null) {
   renderUsers();
   updateTitle();
 
-  const name = type === 'global' ? 'Global Chat' : type === 'group' ? ((state.groups.get(id) || {}).name || 'group') : nameOf(profileOf(id));
+  const name = type === 'global' ? 'Global Chat' : type === 'group' ? (isChannel(id) ? chanMark(state.groups.get(id)) : '') + ((state.groups.get(id) || {}).name || 'group') : nameOf(profileOf(id));
+  if (type === 'group' && isChannel(id)) { state.serversOpen.add(state.groups.get(id).server_id); state.lastChan.set(state.groups.get(id).server_id, id); }
   $('#message-input').placeholder = 'Message ' + name;
   updateComposerLock();
 
@@ -9410,12 +10266,13 @@ function renderHeader() {
     );
   } else if (state.chat.type === 'group') {
     const g = state.groups.get(state.chat.id) || { id: state.chat.id, name: 'Group' };
+    const srv = g.server_id ? state.servers.get(g.server_id) : null;
     box.append(
-      groupIcon(g.id),
-      el('div', { class: 'title-text' }, el('h2', { text: g.name }), el('p', { id: 'chat-sub' })),
+      srv ? serverIcon(srv) : groupIcon(g.id),
+      el('div', { class: 'title-text' }, el('h2', { text: srv ? chanMark(g) + ' ' + g.name : g.name }), el('p', { id: 'chat-sub' })),
     );
     box.classList.add('clickable');
-    box.onclick = () => openGroupInfo(g.id);
+    box.onclick = () => (srv ? openServerPanel(srv.id) : openGroupInfo(g.id));
   } else {
     const p = profileOf(state.chat.id);
     box.append(
@@ -9425,8 +10282,11 @@ function renderHeader() {
     box.classList.add('clickable');
     box.onclick = () => openProfile(p.id);
   }
-  $('#call-btn').hidden = state.chat.type !== 'dm' && state.chat.type !== 'group';
-  $('#arena-btn').hidden = !['global', 'group', 'dm'].includes(state.chat.type);
+  const inChannel = state.chat.type === 'group' && isChannel(state.chat.id);
+  $('#composer').classList.toggle('media-only', inMediaChannel());
+  applyServerMode();
+  $('#call-btn').hidden = (state.chat.type !== 'dm' && state.chat.type !== 'group') || inChannel;
+  $('#arena-btn').hidden = !['global', 'group', 'dm'].includes(state.chat.type) || inChannel;
   updateHeaderSub();
 }
 
@@ -9447,6 +10307,10 @@ function updateHeaderSub() {
     sub.textContent = feed.mode === 'home' ? 'Discover videos and photos from everyone'
       : feed.mode === 'profile' ? 'Feed profile'
       : feed.tag ? 'Posts tagged #' + feed.tag : 'Videos and photos from everyone · shuffled';
+  } else if (state.chat.type === 'group' && isChannel(state.chat.id)) {
+    const g = state.groups.get(state.chat.id) || {}; const srv = state.servers.get(g.server_id) || { name: 'Server' };
+    const n = memberIds(state.chat.id).length;
+    sub.textContent = srv.name + ' · ' + n + (n === 1 ? ' member' : ' members') + (g.topic ? ' · ' + g.topic : '');
   } else if (state.chat.type === 'group') {
     const ids = memberIds(state.chat.id);
     const names = ids.map((id) => (id === state.user.id ? 'You' : nameOf(profileOf(id))));
@@ -9460,6 +10324,26 @@ function updateHeaderSub() {
 }
 
 function emptyState() {
+  if (state.chat.type === 'group' && isChannel(state.chat.id)) {
+    const g = state.groups.get(state.chat.id) || { name: 'channel' };
+    const srv = state.servers.get(g.server_id) || { name: 'this server' };
+    if (g.kind === 'owners') {
+      return el('div', { class: 'empty' },
+        el('span', { class: 'big', text: '📢' }),
+        el('strong', { text: 'Owners only' }),
+        el('span', { text: canPostOwners(g.id) ? 'Only you and the other owners can post in ' + g.name + '. Everyone else can read it.' : 'Only the owners of ' + srv.name + ' can post in ' + g.name + '. You can read everything here.' }));
+    }
+    if (g.kind === 'media') {
+      return el('div', { class: 'empty' },
+        el('span', { class: 'big', text: '🖼' }),
+        el('strong', { text: 'Pictures and videos' }),
+        el('span', { text: 'Only pictures and videos can be posted in ' + g.name + '. Use the buttons at the bottom to share the first one.' }));
+    }
+    return el('div', { class: 'empty' },
+      el('span', { class: 'big', text: '#' }),
+      el('strong', { text: 'Welcome to #' + g.name }),
+      el('span', { text: g.topic || ('This is the start of #' + g.name + ' in ' + srv.name + '. Say hello!') }));
+  }
   if (state.chat.type === 'group') {
     const g = state.groups.get(state.chat.id) || { name: 'this group' };
     return el('div', { class: 'empty' },
@@ -9847,6 +10731,8 @@ function replyButton(m, p) {
   if (isAnnouncer()) {
     const del = el('button', { class: 'reply-btn mod-btn', text: '🗑 Delete', attrs: { type: 'button', 'aria-label': 'Delete this message (moderator)', title: 'Delete this message for everyone' }, on: { click: () => modDeleteMessage(m) } });
     box.append(del);
+  } else if (m.group_id && m.sender_id !== state.user.id && isChannel(m.group_id) && iAmServerAdmin(state.groups.get(m.group_id).server_id)) {
+    box.append(el('button', { class: 'reply-btn mod-btn', text: '🗑 Delete', attrs: { type: 'button', 'aria-label': 'Delete this message (server admin)', title: 'Delete this message for everyone' }, on: { click: () => serverDeleteMessage(m) } }));
   }
   return box;
 }
@@ -9951,8 +10837,8 @@ const MAX_PHOTOS_AT_ONCE = 5;     // the server allows 5 messages per 10 seconds
 function attachLabel() {
   const n = (state.pendingImage ? 1 : 0) + state.extraImages.length;
   $('#attach-text').textContent = n > 1
-    ? n + ' photos ready (sent one after another). Add a caption to the first one if you like, then send.'
-    : 'Photo ready. Add a caption if you like, then send.';
+    ? n + ' photos ready (sent one after another). ' + (inMediaChannel() ? 'Press send to post them.' : 'Add a caption to the first one if you like, then send.')
+    : 'Photo ready. ' + capHint();
 }
 function clearPendingImage(keepUrl = false) {
   state.pendingGif = null;
@@ -10009,7 +10895,7 @@ async function chooseVideoForChat(file) {
     state.pendingVideo = prepared;
     $('#video-thumb').src = prepared.url + '#t=0.001';
     $('#video-name').textContent = prepared.name;
-    $('#video-status').textContent = formatDuration(prepared.duration) + ' · ' + formatSize(prepared.size) + ' · ready. Add a caption if you like, then send.';
+    $('#video-status').textContent = formatDuration(prepared.duration) + ' · ' + formatSize(prepared.size) + ' · ready. ' + capHint();
     $('#video-preview').hidden = false;
     $('#message-input').focus();
   } catch (err) {
@@ -10033,6 +10919,8 @@ async function sendMessage(textOverride) {
   const extras = usingImage && typeof textOverride !== 'string' ? state.extraImages.slice() : [];
   const text = ((typeof textOverride === 'string' ? textOverride : input.value).trim() + (usingGif ? '\n' + usingGif : '')).trim();
   if ((!text && !usingImage && !usingVideo) || state.sending) return;
+  if (state.chat.type === 'group' && isOwnersChannel(state.chat.id) && !canPostOwners(state.chat.id)) { toast('Only the owners of this server can post here.', 'error'); return; }
+  if (inMediaChannel() && (text || !(usingImage || usingVideo))) { toast('This channel is only for pictures and videos.', 'error'); return; }
   if (isBlockedDm()) { toast('You blocked this person. Unblock them in their profile to chat.', 'error'); return; }
 
   if (text.length > MAX_LEN) { toast('Messages can be up to ' + MAX_LEN + ' characters.', 'error'); return; }
@@ -10086,7 +10974,7 @@ async function sendMessage(textOverride) {
       $('#send-btn').disabled = false;
       $('#video-remove').title = 'Remove video';
       bar.hidden = true; fill.style.width = '0';
-      status.textContent = formatDuration(usingVideo.duration) + ' · ' + formatSize(usingVideo.size) + ' · ready. Add a caption if you like, then send.';
+      status.textContent = formatDuration(usingVideo.duration) + ' · ' + formatSize(usingVideo.size) + ' · ready. ' + capHint();
       if (!err.cancelled) toast(friendlyVideoError(err), 'error');
       return;
     }
@@ -10926,7 +11814,7 @@ function modSettingsSection() {
 }
 
 function closeModal() {
-  state.openGroupInfo = null;
+  state.openGroupInfo = null; state.openServer = null;
   $('#modal').hidden = true; $('#modal').classList.remove('settings-open');
   $('#modal-card').classList.remove('settings-card');
   $('#modal-card').replaceChildren();
@@ -11816,6 +12704,8 @@ function bindUI() {
   window.addEventListener('pagehide', () => { if (grind.running) grindStop(); });
   // 3-dot menu + voice memos
   $('#more-btn').addEventListener('click', (e) => { e.stopPropagation(); toggleMoreMenu(); });
+  $('#media-add-photo').addEventListener('click', () => moreMenuAction('photos'));
+  $('#media-add-video').addEventListener('click', () => moreMenuAction('videos'));
   $('#more-menu').addEventListener('click', (e) => { const b = e.target.closest('.more-item'); if (b) moreMenuAction(b.dataset.act); });
   document.querySelectorAll('#more-menu .more-item').forEach((b) => { b.querySelector('.mi').innerHTML = MENU_ICONS[b.dataset.act]; });
   document.addEventListener('click', (e) => { if (!$('#more-menu').hidden && !e.target.closest('#more-btn, #more-menu')) toggleMoreMenu(false); });
